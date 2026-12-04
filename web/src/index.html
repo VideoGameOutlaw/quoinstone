@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quoinstone: type inference you can step through</title>
+<meta name="description" content="Recorded output of the Quoinstone type checker: inferred types at every name, CFG narrowing states and diagnostics.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="quoin-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div>
+    <h1>Quoinstone</h1>
+    <p class="lede">A static type checker for a subset of Python. This page replays what the checker recorded for each example: the type of every name at that point in the flow, the narrowing state of every control-flow block, and the diagnostics.</p>
+  </div>
+</header>
+<main>
+  <section class="card controls" aria-label="Choose an example">
+    <label for="example">Example program</label>
+    <select id="example"></select>
+    <p class="command"><code id="command"></code></p>
+  </section>
+  <div class="grid">
+    <section class="card source-card" aria-labelledby="source-h">
+      <h2 id="source-h">Source</h2>
+      <p class="hint">Hover or focus a name to see its inferred type at that point.</p>
+      <div class="code" id="code" role="region" aria-label="Source code"></div>
+    </section>
+    <div class="side">
+      <section class="card" aria-labelledby="type-h">
+        <h2 id="type-h">Inferred type</h2>
+        <output id="type-readout" aria-live="polite" aria-label="Inferred type">Hover a name in the source.</output>
+      </section>
+      <section class="card" aria-labelledby="diag-h">
+        <h2 id="diag-h">Diagnostics</h2>
+        <ul id="diagnostics" aria-label="Diagnostics"></ul>
+      </section>
+    </div>
+  </div>
+  <section class="card cfg-card" aria-labelledby="cfg-h">
+    <h2 id="cfg-h">Control flow and narrowing</h2>
+    <div class="cfg-controls">
+      <label for="function">Function</label>
+      <select id="function"></select>
+      <button type="button" id="prev">Previous block</button>
+      <button type="button" id="next">Next block</button>
+    </div>
+    <div class="cfg-grid">
+      <canvas id="cfg-canvas" width="320" height="300" role="img" aria-label="Control-flow graph"></canvas>
+      <div class="block-detail">
+        <h3 id="block-title">Block</h3>
+        <ul id="block-items" aria-label="Block statements"></ul>
+        <table aria-label="Types on entry">
+          <thead><tr><th scope="col">Variable</th><th scope="col">Type on entry</th></tr></thead>
+          <tbody id="state-rows"></tbody>
+        </table>
+        <h3>Edges out</h3>
+        <ul id="edges" aria-label="Edges out"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Types and diagnostics were recorded by the Python checker (<code>bench/record_gallery.py</code>); the page does not run Python. MIT licensed.</p>
+</footer>
+<script src="gallery.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

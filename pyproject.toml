@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quoinstone"
+version = "0.1.0"
+description = "A static type checker with flow-sensitive type inference for a subset of Python, in pure Python"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "VideoGameOutlaw" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.13"]
+
+[project.scripts]
+quoinstone = "quoinstone.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+quoinstone = ["py.typed", "stubs/*.pyi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 145
+target-version = "py312"
+extend-exclude = ["tests/conformance", "src/quoinstone/stubs", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/quoinstone"]
+exclude = ["src/quoinstone/stubs/"]
+mypy_path = "src"
+disallow_untyped_defs = true

@@ -1,0 +1,5033 @@
+[
+ {
+  "command": "quoinstone check examples/narrowing.py",
+  "diagnostics": [
+   {
+    "code": "union-attr",
+    "column": 12,
+    "end_column": 22,
+    "end_line": 32,
+    "line": 32,
+    "message": "Item \"None\" of \"str | None\" has no attribute \"title\"",
+    "path": "examples/narrowing.py",
+    "severity": "error",
+    "suggestion": "use `is not None` or an `if` check to narrow the union first"
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 19,
+    "end_line": 37,
+    "line": 37,
+    "message": "Revealed type is \"int | None\"",
+    "path": "examples/narrowing.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 5,
+    "end_column": 23,
+    "end_line": 39,
+    "line": 39,
+    "message": "Revealed type is \"int\"",
+    "path": "examples/narrowing.py",
+    "severity": "note",
+    "suggestion": null
+   }
+  ],
+  "functions": [
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 1,
+        "text": "'Flow-sensitive narrowing: None checks, isinstance, early returns and loops.'"
+       },
+       {
+        "kind": "stmt",
+        "line": 4,
+        "text": "def parse_port"
+       },
+       {
+        "kind": "stmt",
+        "line": 13,
+        "text": "def describe"
+       },
+       {
+        "kind": "stmt",
+        "line": 22,
+        "text": "def first_even"
+       },
+       {
+        "kind": "stmt",
+        "line": 31,
+        "text": "def careless"
+       },
+       {
+        "kind": "stmt",
+        "line": 35,
+        "text": "port = parse_port(' 9000 ')"
+       },
+       {
+        "kind": "stmt",
+        "line": 36,
+        "text": "maybe = first_even([3, 5, 8])"
+       },
+       {
+        "kind": "stmt",
+        "line": 37,
+        "text": "reveal_type(maybe)"
+       },
+       {
+        "kind": "test",
+        "line": 38,
+        "text": "test maybe is not None"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       1,
+       38
+      ],
+      "state": {}
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int | None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int | None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      }
+     },
+     {
+      "id": 3,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 39,
+        "text": "reveal_type(maybe)"
+       }
+      ],
+      "label": "if, line 38",
+      "lines": [
+       39,
+       39
+      ],
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      }
+     },
+     {
+      "id": 4,
+      "items": [],
+      "label": "else, line 38",
+      "lines": null,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      }
+     },
+     {
+      "id": 5,
+      "items": [],
+      "label": "join",
+      "lines": null,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int | None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": "maybe is not None",
+      "from": 0,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      },
+      "to": 3
+     },
+     {
+      "cond": "maybe is not None",
+      "from": 0,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int | None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      },
+      "to": 5
+     },
+     {
+      "cond": null,
+      "from": 4,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      },
+      "to": 5
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "careless": "def (name: str | None) -> str",
+       "describe": "def (item: int | str | list[int]) -> str",
+       "first_even": "def (xs: list[int]) -> int | None",
+       "maybe": "int | None",
+       "parse_port": "def (text: str | None) -> int",
+       "port": "int"
+      },
+      "to": 2
+     }
+    ],
+    "entry": 0,
+    "line": 1,
+    "name": "<module>"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "test",
+        "line": 5,
+        "text": "test text is None"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       5,
+       5
+      ],
+      "state": {
+       "text": "str | None"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "text": "str | None",
+       "value": "str"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 6,
+        "text": "return 8080"
+       }
+      ],
+      "label": "if, line 5",
+      "lines": [
+       6,
+       6
+      ],
+      "state": {
+       "text": "None"
+      }
+     },
+     {
+      "id": 4,
+      "items": [],
+      "label": "else, line 5",
+      "lines": null,
+      "state": {
+       "text": "str"
+      }
+     },
+     {
+      "id": 5,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 7,
+        "text": "value = text.strip()"
+       },
+       {
+        "kind": "test",
+        "line": 8,
+        "text": "test value.isdigit()"
+       }
+      ],
+      "label": "join",
+      "lines": [
+       7,
+       8
+      ],
+      "state": {
+       "text": "str"
+      }
+     },
+     {
+      "id": 7,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 9,
+        "text": "raise ValueError(value)"
+       }
+      ],
+      "label": "if, line 8",
+      "lines": [
+       9,
+       9
+      ],
+      "state": {
+       "text": "str",
+       "value": "str"
+      }
+     },
+     {
+      "id": 8,
+      "items": [],
+      "label": "else, line 8",
+      "lines": null,
+      "state": {
+       "text": "str",
+       "value": "str"
+      }
+     },
+     {
+      "id": 9,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 10,
+        "text": "return int(value)"
+       }
+      ],
+      "label": "join",
+      "lines": [
+       10,
+       10
+      ],
+      "state": {
+       "text": "str",
+       "value": "str"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": "text is None",
+      "from": 0,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "text": "None"
+      },
+      "to": 3
+     },
+     {
+      "cond": "text is None",
+      "from": 0,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "text": "str"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "text": "None"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 4,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "text": "str"
+      },
+      "to": 5
+     },
+     {
+      "cond": "value.isdigit()",
+      "from": 5,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "text": "str",
+       "value": "str"
+      },
+      "to": 8
+     },
+     {
+      "cond": "value.isdigit()",
+      "from": 5,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "text": "str",
+       "value": "str"
+      },
+      "to": 7
+     },
+     {
+      "cond": null,
+      "from": 8,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "text": "str",
+       "value": "str"
+      },
+      "to": 9
+     },
+     {
+      "cond": null,
+      "from": 9,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "text": "str",
+       "value": "str"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 4,
+    "name": "parse_port"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "test",
+        "line": 14,
+        "text": "test isinstance(item, int)"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       14,
+       14
+      ],
+      "state": {
+       "item": "int | str | list[int]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "item": "list[int] | str | int",
+       "total": "int"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 15,
+        "text": "return f'number {item + 1}'"
+       }
+      ],
+      "label": "if, line 14",
+      "lines": [
+       15,
+       15
+      ],
+      "state": {
+       "item": "int"
+      }
+     },
+     {
+      "id": 4,
+      "items": [
+       {
+        "kind": "test",
+        "line": 16,
+        "text": "test isinstance(item, str)"
+       }
+      ],
+      "label": "else, line 14",
+      "lines": [
+       16,
+       16
+      ],
+      "state": {
+       "item": "str | list[int]"
+      }
+     },
+     {
+      "id": 5,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 18,
+        "text": "total = sum(item)"
+       },
+       {
+        "kind": "stmt",
+        "line": 19,
+        "text": "return str(total)"
+       }
+      ],
+      "label": "join",
+      "lines": [
+       18,
+       19
+      ],
+      "state": {
+       "item": "list[int]"
+      }
+     },
+     {
+      "id": 7,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 17,
+        "text": "return item.upper()"
+       }
+      ],
+      "label": "if, line 16",
+      "lines": [
+       17,
+       17
+      ],
+      "state": {
+       "item": "str"
+      }
+     },
+     {
+      "id": 8,
+      "items": [],
+      "label": "else, line 16",
+      "lines": null,
+      "state": {
+       "item": "list[int]"
+      }
+     },
+     {
+      "id": 9,
+      "items": [],
+      "label": "join",
+      "lines": null,
+      "state": {
+       "item": "list[int]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": "isinstance(item, int)",
+      "from": 0,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "item": "int"
+      },
+      "to": 3
+     },
+     {
+      "cond": "isinstance(item, int)",
+      "from": 0,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "item": "str | list[int]"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "item": "int"
+      },
+      "to": 1
+     },
+     {
+      "cond": "isinstance(item, str)",
+      "from": 4,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "item": "str"
+      },
+      "to": 7
+     },
+     {
+      "cond": "isinstance(item, str)",
+      "from": 4,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "item": "list[int]"
+      },
+      "to": 8
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "item": "list[int]",
+       "total": "int"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 7,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "item": "str"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 8,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "item": "list[int]"
+      },
+      "to": 9
+     },
+     {
+      "cond": null,
+      "from": 9,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "item": "list[int]"
+      },
+      "to": 5
+     }
+    ],
+    "entry": 0,
+    "line": 13,
+    "name": "describe"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 23,
+        "text": "found = None"
+       },
+       {
+        "kind": "for_iter",
+        "line": 24,
+        "text": "iter(xs)"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       23,
+       24
+      ],
+      "state": {
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "found": "int | None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [],
+      "label": "for, line 24",
+      "lines": null,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 4,
+      "items": [
+       {
+        "kind": "for_next",
+        "line": 24,
+        "text": "x = next(...)"
+       },
+       {
+        "kind": "test",
+        "line": 25,
+        "text": "test x % 2 == 0"
+       }
+      ],
+      "label": "loop body",
+      "lines": [
+       24,
+       25
+      ],
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 5,
+      "items": [],
+      "label": "loop else",
+      "lines": null,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 6,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 28,
+        "text": "return found"
+       }
+      ],
+      "label": "after loop",
+      "lines": [
+       28,
+       28
+      ],
+      "state": {
+       "found": "int | None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 7,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 26,
+        "text": "found = x"
+       }
+      ],
+      "label": "if, line 25",
+      "lines": [
+       26,
+       26
+      ],
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 8,
+      "items": [],
+      "label": "else, line 25",
+      "lines": null,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 9,
+      "items": [],
+      "label": "join",
+      "lines": null,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "xs": "list[int]"
+      },
+      "to": 3
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "false",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 5
+     },
+     {
+      "cond": "x % 2 == 0",
+      "from": 4,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 7
+     },
+     {
+      "cond": "x % 2 == 0",
+      "from": 4,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 8
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 6
+     },
+     {
+      "cond": null,
+      "from": 6,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "found": "int | None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 7,
+      "kind": "break",
+      "positive": true,
+      "state": {
+       "found": "int",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 6
+     },
+     {
+      "cond": null,
+      "from": 8,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 9
+     },
+     {
+      "cond": null,
+      "from": 9,
+      "kind": "loop",
+      "positive": true,
+      "state": {
+       "found": "None",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 3
+     }
+    ],
+    "entry": 0,
+    "line": 22,
+    "name": "first_even"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 32,
+        "text": "return name.title()"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       32,
+       32
+      ],
+      "state": {
+       "name": "str | None"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "name": "str | None"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "name": "str | None"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 31,
+    "name": "careless"
+   }
+  ],
+  "hovers": [
+   {
+    "column": 8,
+    "end_column": 12,
+    "end_line": 5,
+    "line": 5,
+    "name": "text",
+    "type": "str | None"
+   },
+   {
+    "column": 5,
+    "end_column": 10,
+    "end_line": 7,
+    "line": 7,
+    "name": "value",
+    "type": "str"
+   },
+   {
+    "column": 13,
+    "end_column": 23,
+    "end_line": 7,
+    "line": 7,
+    "name": "strip",
+    "type": "def (chars: str | None = ...) -> str"
+   },
+   {
+    "column": 12,
+    "end_column": 25,
+    "end_line": 8,
+    "line": 8,
+    "name": "isdigit",
+    "type": "def () -> bool"
+   },
+   {
+    "column": 15,
+    "end_column": 25,
+    "end_line": 9,
+    "line": 9,
+    "name": "ValueError",
+    "type": "type[ValueError]"
+   },
+   {
+    "column": 26,
+    "end_column": 31,
+    "end_line": 9,
+    "line": 9,
+    "name": "value",
+    "type": "str"
+   },
+   {
+    "column": 12,
+    "end_column": 15,
+    "end_line": 10,
+    "line": 10,
+    "name": "int",
+    "type": "type[int]"
+   },
+   {
+    "column": 16,
+    "end_column": 21,
+    "end_line": 10,
+    "line": 10,
+    "name": "value",
+    "type": "str"
+   },
+   {
+    "column": 8,
+    "end_column": 18,
+    "end_line": 14,
+    "line": 14,
+    "name": "isinstance",
+    "type": "def (obj: object, cls: type | tuple[type, ...]) -> bool"
+   },
+   {
+    "column": 19,
+    "end_column": 23,
+    "end_line": 14,
+    "line": 14,
+    "name": "item",
+    "type": "int | str | list[int]"
+   },
+   {
+    "column": 25,
+    "end_column": 28,
+    "end_line": 14,
+    "line": 14,
+    "name": "int",
+    "type": "type[int]"
+   },
+   {
+    "column": 26,
+    "end_column": 30,
+    "end_line": 15,
+    "line": 15,
+    "name": "item",
+    "type": "int"
+   },
+   {
+    "column": 10,
+    "end_column": 20,
+    "end_line": 16,
+    "line": 16,
+    "name": "isinstance",
+    "type": "def (obj: object, cls: type | tuple[type, ...]) -> bool"
+   },
+   {
+    "column": 21,
+    "end_column": 25,
+    "end_line": 16,
+    "line": 16,
+    "name": "item",
+    "type": "str | list[int]"
+   },
+   {
+    "column": 27,
+    "end_column": 30,
+    "end_line": 16,
+    "line": 16,
+    "name": "str",
+    "type": "type[str]"
+   },
+   {
+    "column": 16,
+    "end_column": 26,
+    "end_line": 17,
+    "line": 17,
+    "name": "upper",
+    "type": "def () -> str"
+   },
+   {
+    "column": 5,
+    "end_column": 10,
+    "end_line": 18,
+    "line": 18,
+    "name": "total",
+    "type": "int"
+   },
+   {
+    "column": 13,
+    "end_column": 16,
+    "end_line": 18,
+    "line": 18,
+    "name": "sum",
+    "type": "Overload(def (it: Iterable[bool]) -> int, def [_N] (it: Iterable[_N]) -> _N, def [_N] (it: Iterable[_N], start: _N) -> _N)"
+   },
+   {
+    "column": 17,
+    "end_column": 21,
+    "end_line": 18,
+    "line": 18,
+    "name": "item",
+    "type": "list[int]"
+   },
+   {
+    "column": 12,
+    "end_column": 15,
+    "end_line": 19,
+    "line": 19,
+    "name": "str",
+    "type": "type[str]"
+   },
+   {
+    "column": 16,
+    "end_column": 21,
+    "end_line": 19,
+    "line": 19,
+    "name": "total",
+    "type": "int"
+   },
+   {
+    "column": 5,
+    "end_column": 10,
+    "end_line": 23,
+    "line": 23,
+    "name": "found",
+    "type": "None"
+   },
+   {
+    "column": 9,
+    "end_column": 10,
+    "end_line": 24,
+    "line": 24,
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "column": 14,
+    "end_column": 16,
+    "end_line": 24,
+    "line": 24,
+    "name": "xs",
+    "type": "list[int]"
+   },
+   {
+    "column": 12,
+    "end_column": 13,
+    "end_line": 25,
+    "line": 25,
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 26,
+    "line": 26,
+    "name": "found",
+    "type": "int"
+   },
+   {
+    "column": 21,
+    "end_column": 22,
+    "end_line": 26,
+    "line": 26,
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "column": 12,
+    "end_column": 17,
+    "end_line": 28,
+    "line": 28,
+    "name": "found",
+    "type": "int | None"
+   },
+   {
+    "column": 12,
+    "end_column": 22,
+    "end_line": 32,
+    "line": 32,
+    "name": "title",
+    "type": "def () -> str"
+   },
+   {
+    "column": 1,
+    "end_column": 5,
+    "end_line": 35,
+    "line": 35,
+    "name": "port",
+    "type": "int"
+   },
+   {
+    "column": 8,
+    "end_column": 18,
+    "end_line": 35,
+    "line": 35,
+    "name": "parse_port",
+    "type": "def (text: str | None) -> int"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 36,
+    "line": 36,
+    "name": "maybe",
+    "type": "int | None"
+   },
+   {
+    "column": 9,
+    "end_column": 19,
+    "end_line": 36,
+    "line": 36,
+    "name": "first_even",
+    "type": "def (xs: list[int]) -> int | None"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 37,
+    "line": 37,
+    "name": "maybe",
+    "type": "int | None"
+   },
+   {
+    "column": 4,
+    "end_column": 9,
+    "end_line": 38,
+    "line": 38,
+    "name": "maybe",
+    "type": "int | None"
+   },
+   {
+    "column": 17,
+    "end_column": 22,
+    "end_line": 39,
+    "line": 39,
+    "name": "maybe",
+    "type": "int"
+   }
+  ],
+  "path": "examples/narrowing.py",
+  "source": "\"\"\"Flow-sensitive narrowing: None checks, isinstance, early returns and loops.\"\"\"\n\n\ndef parse_port(text: str | None) -> int:\n    if text is None:\n        return 8080\n    value = text.strip()\n    if not value.isdigit():\n        raise ValueError(value)\n    return int(value)\n\n\ndef describe(item: int | str | list[int]) -> str:\n    if isinstance(item, int):\n        return f\"number {item + 1}\"\n    elif isinstance(item, str):\n        return item.upper()\n    total = sum(item)\n    return str(total)\n\n\ndef first_even(xs: list[int]) -> int | None:\n    found = None\n    for x in xs:\n        if x % 2 == 0:\n            found = x\n            break\n    return found\n\n\ndef careless(name: str | None) -> str:\n    return name.title()\n\n\nport = parse_port(\" 9000 \")\nmaybe = first_even([3, 5, 8])\nreveal_type(maybe)\nif maybe is not None:\n    reveal_type(maybe)\n",
+  "title": "Narrowing"
+ },
+ {
+  "command": "quoinstone check examples/generics.py",
+  "diagnostics": [
+   {
+    "code": "arg-type",
+    "column": 8,
+    "end_column": 13,
+    "end_line": 36,
+    "line": 36,
+    "message": "Argument 1 to \"push\" has incompatible type \"str\"; expected \"int\"",
+    "path": "examples/generics.py",
+    "severity": "error",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 20,
+    "end_line": 38,
+    "line": 38,
+    "message": "Revealed type is \"dict[str, list[str]]\"",
+    "path": "examples/generics.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 31,
+    "end_line": 39,
+    "line": 39,
+    "message": "Revealed type is \"float\"",
+    "path": "examples/generics.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "type-var",
+    "column": 1,
+    "end_column": 18,
+    "end_line": 40,
+    "line": 40,
+    "message": "Value of type variable \"Num\" of \"total\" cannot be \"str\"",
+    "path": "examples/generics.py",
+    "severity": "error",
+    "suggestion": null
+   }
+  ],
+  "functions": [
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 1,
+        "text": "'Generic functions and classes, bounded and constrained type variables.'"
+       },
+       {
+        "kind": "stmt",
+        "line": 2,
+        "text": "from typing import Callable, Generic, Iterable, TypeVar"
+       },
+       {
+        "kind": "stmt",
+        "line": 4,
+        "text": "T = TypeVar('T')"
+       },
+       {
+        "kind": "stmt",
+        "line": 5,
+        "text": "K = TypeVar('K')"
+       },
+       {
+        "kind": "stmt",
+        "line": 6,
+        "text": "Num = TypeVar('Num', int, float)"
+       },
+       {
+        "kind": "stmt",
+        "line": 9,
+        "text": "class Stack"
+       },
+       {
+        "kind": "stmt",
+        "line": 20,
+        "text": "def group_by"
+       },
+       {
+        "kind": "stmt",
+        "line": 27,
+        "text": "def total"
+       },
+       {
+        "kind": "stmt",
+        "line": 34,
+        "text": "s: Stack[int] = Stack()"
+       },
+       {
+        "kind": "stmt",
+        "line": 35,
+        "text": "s.push(1)"
+       },
+       {
+        "kind": "stmt",
+        "line": 36,
+        "text": "s.push('two')"
+       },
+       {
+        "kind": "stmt",
+        "line": 37,
+        "text": "groups = group_by(['apple', 'avocado', 'banana'], lambda w: w[0])"
+       },
+       {
+        "kind": "stmt",
+        "line": 38,
+        "text": "reveal_type(groups)"
+       },
+       {
+        "kind": "stmt",
+        "line": 39,
+        "text": "reveal_type(total([1.5, 2.5]))"
+       },
+       {
+        "kind": "stmt",
+        "line": 40,
+        "text": "total(['a', 'b'])"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       1,
+       40
+      ],
+      "state": {}
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "Callable": "Module special:Callable",
+       "Generic": "Module special:Generic",
+       "Iterable": "type[Iterable]",
+       "K": "Any",
+       "Num": "Any",
+       "Stack": "type[Stack]",
+       "T": "Any",
+       "TypeVar": "Module special:TypeVar",
+       "group_by": "def [T, K] (xs: Iterable[T], key: def (T) -> K) -> dict[K, list[T]]",
+       "groups": "dict[str, list[str]]",
+       "s": "Stack[int]",
+       "total": "def [Num] (xs: list[Num]) -> Num"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "Callable": "Module special:Callable",
+       "Generic": "Module special:Generic",
+       "Iterable": "type[Iterable]",
+       "K": "Any",
+       "Num": "Any",
+       "Stack": "type[Stack]",
+       "T": "Any",
+       "TypeVar": "Module special:TypeVar",
+       "group_by": "def [T, K] (xs: Iterable[T], key: def (T) -> K) -> dict[K, list[T]]",
+       "groups": "dict[str, list[str]]",
+       "s": "Stack[int]",
+       "total": "def [Num] (xs: list[Num]) -> Num"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Callable": "Module special:Callable",
+       "Generic": "Module special:Generic",
+       "Iterable": "type[Iterable]",
+       "K": "Any",
+       "Num": "Any",
+       "Stack": "type[Stack]",
+       "T": "Any",
+       "TypeVar": "Module special:TypeVar",
+       "group_by": "def [T, K] (xs: Iterable[T], key: def (T) -> K) -> dict[K, list[T]]",
+       "groups": "dict[str, list[str]]",
+       "s": "Stack[int]",
+       "total": "def [Num] (xs: list[Num]) -> Num"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Callable": "Module special:Callable",
+       "Generic": "Module special:Generic",
+       "Iterable": "type[Iterable]",
+       "K": "Any",
+       "Num": "Any",
+       "Stack": "type[Stack]",
+       "T": "Any",
+       "TypeVar": "Module special:TypeVar",
+       "group_by": "def [T, K] (xs: Iterable[T], key: def (T) -> K) -> dict[K, list[T]]",
+       "groups": "dict[str, list[str]]",
+       "s": "Stack[int]",
+       "total": "def [Num] (xs: list[Num]) -> Num"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 1,
+    "name": "<module>"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 11,
+        "text": "self.items: list[T] = []"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       11,
+       11
+      ],
+      "state": {
+       "self": "Stack[T]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "self": "Stack[T]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "self": "Stack[T]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "self": "Stack[T]"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "self": "Stack[T]"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 10,
+    "name": "__init__"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 14,
+        "text": "self.items.append(item)"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       14,
+       14
+      ],
+      "state": {
+       "item": "T",
+       "self": "Stack[T]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "item": "T",
+       "self": "Stack[T]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "item": "T",
+       "self": "Stack[T]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "item": "T",
+       "self": "Stack[T]"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "item": "T",
+       "self": "Stack[T]"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 13,
+    "name": "push"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 17,
+        "text": "return self.items.pop()"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       17,
+       17
+      ],
+      "state": {
+       "self": "Stack[T]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "self": "Stack[T]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "self": "Stack[T]"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 16,
+    "name": "pop"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 21,
+        "text": "out: dict[K, list[T]] = {}"
+       },
+       {
+        "kind": "for_iter",
+        "line": 22,
+        "text": "iter(xs)"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       21,
+       22
+      ],
+      "state": {
+       "key": "def (T) -> K",
+       "xs": "Iterable[T]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [],
+      "label": "for, line 22",
+      "lines": null,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      }
+     },
+     {
+      "id": 4,
+      "items": [
+       {
+        "kind": "for_next",
+        "line": 22,
+        "text": "x = next(...)"
+       },
+       {
+        "kind": "stmt",
+        "line": 23,
+        "text": "out.setdefault(key(x), []).append(x)"
+       }
+      ],
+      "label": "loop body",
+      "lines": [
+       22,
+       23
+      ],
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      }
+     },
+     {
+      "id": 5,
+      "items": [],
+      "label": "loop else",
+      "lines": null,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      }
+     },
+     {
+      "id": 6,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 24,
+        "text": "return out"
+       }
+      ],
+      "label": "after loop",
+      "lines": [
+       24,
+       24
+      ],
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "xs": "Iterable[T]"
+      },
+      "to": 3
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "false",
+      "positive": true,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      },
+      "to": 5
+     },
+     {
+      "cond": null,
+      "from": 4,
+      "kind": "loop",
+      "positive": true,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      },
+      "to": 3
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      },
+      "to": 6
+     },
+     {
+      "cond": null,
+      "from": 6,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "key": "def (T) -> K",
+       "out": "dict[K, list[T]]",
+       "x": "T",
+       "xs": "Iterable[T]"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 20,
+    "name": "group_by"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 28,
+        "text": "acc = xs[0]"
+       },
+       {
+        "kind": "for_iter",
+        "line": 29,
+        "text": "iter(xs[1:])"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       28,
+       29
+      ],
+      "state": {
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [],
+      "label": "for, line 29",
+      "lines": null,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 4,
+      "items": [
+       {
+        "kind": "for_next",
+        "line": 29,
+        "text": "x = next(...)"
+       },
+       {
+        "kind": "stmt",
+        "line": 30,
+        "text": "acc = acc + x"
+       }
+      ],
+      "label": "loop body",
+      "lines": [
+       29,
+       30
+      ],
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 5,
+      "items": [],
+      "label": "loop else",
+      "lines": null,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     },
+     {
+      "id": 6,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 31,
+        "text": "return acc"
+       }
+      ],
+      "label": "after loop",
+      "lines": [
+       31,
+       31
+      ],
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "acc": "int",
+       "xs": "list[int]"
+      },
+      "to": 3
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "false",
+      "positive": true,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 5
+     },
+     {
+      "cond": null,
+      "from": 4,
+      "kind": "loop",
+      "positive": true,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 3
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 6
+     },
+     {
+      "cond": null,
+      "from": 6,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "acc": "int",
+       "x": "int",
+       "xs": "list[int]"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 27,
+    "name": "total"
+   }
+  ],
+  "hovers": [
+   {
+    "column": 1,
+    "end_column": 2,
+    "end_line": 4,
+    "line": 4,
+    "name": "T",
+    "type": "Any"
+   },
+   {
+    "column": 1,
+    "end_column": 2,
+    "end_line": 5,
+    "line": 5,
+    "name": "K",
+    "type": "Any"
+   },
+   {
+    "column": 1,
+    "end_column": 4,
+    "end_line": 6,
+    "line": 6,
+    "name": "Num",
+    "type": "Any"
+   },
+   {
+    "column": 9,
+    "end_column": 13,
+    "end_line": 11,
+    "line": 11,
+    "name": "self",
+    "type": "Stack[T]"
+   },
+   {
+    "column": 9,
+    "end_column": 26,
+    "end_line": 14,
+    "line": 14,
+    "name": "append",
+    "type": "def (value: T) -> None"
+   },
+   {
+    "column": 27,
+    "end_column": 31,
+    "end_line": 14,
+    "line": 14,
+    "name": "item",
+    "type": "T"
+   },
+   {
+    "column": 16,
+    "end_column": 30,
+    "end_line": 17,
+    "line": 17,
+    "name": "pop",
+    "type": "def (index: int = ...) -> T"
+   },
+   {
+    "column": 5,
+    "end_column": 8,
+    "end_line": 21,
+    "line": 21,
+    "name": "out",
+    "type": "dict[K, list[T]]"
+   },
+   {
+    "column": 9,
+    "end_column": 10,
+    "end_line": 22,
+    "line": 22,
+    "name": "x",
+    "type": "T"
+   },
+   {
+    "column": 14,
+    "end_column": 16,
+    "end_line": 22,
+    "line": 22,
+    "name": "xs",
+    "type": "Iterable[T]"
+   },
+   {
+    "column": 9,
+    "end_column": 42,
+    "end_line": 23,
+    "line": 23,
+    "name": "append",
+    "type": "def (value: T) -> None"
+   },
+   {
+    "column": 24,
+    "end_column": 27,
+    "end_line": 23,
+    "line": 23,
+    "name": "key",
+    "type": "def (T) -> K"
+   },
+   {
+    "column": 28,
+    "end_column": 29,
+    "end_line": 23,
+    "line": 23,
+    "name": "x",
+    "type": "T"
+   },
+   {
+    "column": 43,
+    "end_column": 44,
+    "end_line": 23,
+    "line": 23,
+    "name": "x",
+    "type": "T"
+   },
+   {
+    "column": 12,
+    "end_column": 15,
+    "end_line": 24,
+    "line": 24,
+    "name": "out",
+    "type": "dict[K, list[T]]"
+   },
+   {
+    "column": 5,
+    "end_column": 8,
+    "end_line": 28,
+    "line": 28,
+    "name": "acc",
+    "type": "int"
+   },
+   {
+    "column": 11,
+    "end_column": 13,
+    "end_line": 28,
+    "line": 28,
+    "name": "xs",
+    "type": "list[int]"
+   },
+   {
+    "column": 9,
+    "end_column": 10,
+    "end_line": 29,
+    "line": 29,
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "column": 14,
+    "end_column": 16,
+    "end_line": 29,
+    "line": 29,
+    "name": "xs",
+    "type": "list[int]"
+   },
+   {
+    "column": 9,
+    "end_column": 12,
+    "end_line": 30,
+    "line": 30,
+    "name": "acc",
+    "type": "int"
+   },
+   {
+    "column": 15,
+    "end_column": 18,
+    "end_line": 30,
+    "line": 30,
+    "name": "acc",
+    "type": "int"
+   },
+   {
+    "column": 21,
+    "end_column": 22,
+    "end_line": 30,
+    "line": 30,
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "column": 12,
+    "end_column": 15,
+    "end_line": 31,
+    "line": 31,
+    "name": "acc",
+    "type": "int"
+   },
+   {
+    "column": 1,
+    "end_column": 2,
+    "end_line": 34,
+    "line": 34,
+    "name": "s",
+    "type": "Stack[int]"
+   },
+   {
+    "column": 17,
+    "end_column": 22,
+    "end_line": 34,
+    "line": 34,
+    "name": "Stack",
+    "type": "type[Stack]"
+   },
+   {
+    "column": 1,
+    "end_column": 7,
+    "end_line": 35,
+    "line": 35,
+    "name": "push",
+    "type": "def (item: int) -> None"
+   },
+   {
+    "column": 1,
+    "end_column": 7,
+    "end_line": 36,
+    "line": 36,
+    "name": "push",
+    "type": "def (item: int) -> None"
+   },
+   {
+    "column": 1,
+    "end_column": 7,
+    "end_line": 37,
+    "line": 37,
+    "name": "groups",
+    "type": "dict[str, list[str]]"
+   },
+   {
+    "column": 10,
+    "end_column": 18,
+    "end_line": 37,
+    "line": 37,
+    "name": "group_by",
+    "type": "def [T, K] (xs: Iterable[T], key: def (T) -> K) -> dict[K, list[T]]"
+   },
+   {
+    "column": 61,
+    "end_column": 62,
+    "end_line": 37,
+    "line": 37,
+    "name": "w",
+    "type": "str"
+   },
+   {
+    "column": 13,
+    "end_column": 19,
+    "end_line": 38,
+    "line": 38,
+    "name": "groups",
+    "type": "dict[str, list[str]]"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 39,
+    "line": 39,
+    "name": "total",
+    "type": "def [Num] (xs: list[Num]) -> Num"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 40,
+    "line": 40,
+    "name": "total",
+    "type": "def [Num] (xs: list[Num]) -> Num"
+   }
+  ],
+  "path": "examples/generics.py",
+  "source": "\"\"\"Generic functions and classes, bounded and constrained type variables.\"\"\"\nfrom typing import Callable, Generic, Iterable, TypeVar\n\nT = TypeVar(\"T\")\nK = TypeVar(\"K\")\nNum = TypeVar(\"Num\", int, float)\n\n\nclass Stack(Generic[T]):\n    def __init__(self) -> None:\n        self.items: list[T] = []\n\n    def push(self, item: T) -> None:\n        self.items.append(item)\n\n    def pop(self) -> T:\n        return self.items.pop()\n\n\ndef group_by(xs: Iterable[T], key: Callable[[T], K]) -> dict[K, list[T]]:\n    out: dict[K, list[T]] = {}\n    for x in xs:\n        out.setdefault(key(x), []).append(x)\n    return out\n\n\ndef total(xs: list[Num]) -> Num:\n    acc = xs[0]\n    for x in xs[1:]:\n        acc = acc + x\n    return acc\n\n\ns: Stack[int] = Stack()\ns.push(1)\ns.push(\"two\")\ngroups = group_by([\"apple\", \"avocado\", \"banana\"], lambda w: w[0])\nreveal_type(groups)\nreveal_type(total([1.5, 2.5]))\ntotal([\"a\", \"b\"])\n",
+  "title": "Generics"
+ },
+ {
+  "command": "quoinstone check examples/protocols.py",
+  "diagnostics": [
+   {
+    "code": "override",
+    "column": 5,
+    "end_column": 14,
+    "end_line": 40,
+    "line": 40,
+    "message": "Signature of \"scale\" incompatible with supertype \"Base\"",
+    "path": "examples/protocols.py",
+    "severity": "error",
+    "suggestion": "superclass: def (factor: float) -> Base; subclass: def (factor: int) -> Bad"
+   },
+   {
+    "code": "list-item",
+    "column": 13,
+    "end_column": 20,
+    "end_line": 45,
+    "line": 45,
+    "message": "List item 0 has incompatible type \"Label\"; expected \"Shape\"",
+    "path": "examples/protocols.py",
+    "severity": "error",
+    "suggestion": null
+   }
+  ],
+  "functions": [
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 1,
+        "text": "'Structural subtyping with Protocols, and method overrides.'"
+       },
+       {
+        "kind": "stmt",
+        "line": 2,
+        "text": "from typing import Protocol"
+       },
+       {
+        "kind": "stmt",
+        "line": 5,
+        "text": "class Shape"
+       },
+       {
+        "kind": "stmt",
+        "line": 9,
+        "text": "class Square"
+       },
+       {
+        "kind": "stmt",
+        "line": 17,
+        "text": "class Circle"
+       },
+       {
+        "kind": "stmt",
+        "line": 25,
+        "text": "class Label"
+       },
+       {
+        "kind": "stmt",
+        "line": 30,
+        "text": "def total_area"
+       },
+       {
+        "kind": "stmt",
+        "line": 34,
+        "text": "class Base"
+       },
+       {
+        "kind": "stmt",
+        "line": 39,
+        "text": "class Bad"
+       },
+       {
+        "kind": "stmt",
+        "line": 44,
+        "text": "total_area([Square(2), Circle(1)])"
+       },
+       {
+        "kind": "stmt",
+        "line": 45,
+        "text": "total_area([Label()])"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       1,
+       45
+      ],
+      "state": {}
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "Bad": "type[Bad]",
+       "Base": "type[Base]",
+       "Circle": "type[Circle]",
+       "Label": "type[Label]",
+       "Protocol": "Module special:Protocol",
+       "Shape": "type[Shape]",
+       "Square": "type[Square]",
+       "total_area": "def (shapes: list[Shape]) -> float"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "Bad": "type[Bad]",
+       "Base": "type[Base]",
+       "Circle": "type[Circle]",
+       "Label": "type[Label]",
+       "Protocol": "Module special:Protocol",
+       "Shape": "type[Shape]",
+       "Square": "type[Square]",
+       "total_area": "def (shapes: list[Shape]) -> float"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Bad": "type[Bad]",
+       "Base": "type[Base]",
+       "Circle": "type[Circle]",
+       "Label": "type[Label]",
+       "Protocol": "Module special:Protocol",
+       "Shape": "type[Shape]",
+       "Square": "type[Square]",
+       "total_area": "def (shapes: list[Shape]) -> float"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Bad": "type[Bad]",
+       "Base": "type[Base]",
+       "Circle": "type[Circle]",
+       "Label": "type[Label]",
+       "Protocol": "Module special:Protocol",
+       "Shape": "type[Shape]",
+       "Square": "type[Square]",
+       "total_area": "def (shapes: list[Shape]) -> float"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 1,
+    "name": "<module>"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 11,
+        "text": "self.side = side"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       11,
+       11
+      ],
+      "state": {
+       "self": "Square",
+       "side": "float"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "self": "Square",
+       "side": "float"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "self": "Square",
+       "side": "float"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "self": "Square",
+       "side": "float"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "self": "Square",
+       "side": "float"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 10,
+    "name": "__init__"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 14,
+        "text": "return self.side * self.side"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       14,
+       14
+      ],
+      "state": {
+       "self": "Square"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "self": "Square"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "self": "Square"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 13,
+    "name": "area"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 19,
+        "text": "self.r = r"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       19,
+       19
+      ],
+      "state": {
+       "r": "float",
+       "self": "Circle"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "r": "float",
+       "self": "Circle"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "r": "float",
+       "self": "Circle"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "r": "float",
+       "self": "Circle"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "r": "float",
+       "self": "Circle"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 18,
+    "name": "__init__"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 22,
+        "text": "return 3.14159 * self.r * self.r"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       22,
+       22
+      ],
+      "state": {
+       "self": "Circle"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "self": "Circle"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "self": "Circle"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 21,
+    "name": "area"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 27,
+        "text": "return 'n/a'"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       27,
+       27
+      ],
+      "state": {
+       "self": "Label"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "self": "Label"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "self": "Label"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 26,
+    "name": "area"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 31,
+        "text": "return sum([s.area() for s in shapes])"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       31,
+       31
+      ],
+      "state": {
+       "shapes": "list[Shape]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "shapes": "list[Shape]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "shapes": "list[Shape]"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 30,
+    "name": "total_area"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 36,
+        "text": "return self"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       36,
+       36
+      ],
+      "state": {
+       "factor": "float",
+       "self": "Base"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "factor": "float",
+       "self": "Base"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "factor": "float",
+       "self": "Base"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 35,
+    "name": "scale"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 41,
+        "text": "return self"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       41,
+       41
+      ],
+      "state": {
+       "factor": "int",
+       "self": "Bad"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "factor": "int",
+       "self": "Bad"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "factor": "int",
+       "self": "Bad"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 40,
+    "name": "scale"
+   }
+  ],
+  "hovers": [
+   {
+    "column": 9,
+    "end_column": 13,
+    "end_line": 11,
+    "line": 11,
+    "name": "self",
+    "type": "Square"
+   },
+   {
+    "column": 21,
+    "end_column": 25,
+    "end_line": 11,
+    "line": 11,
+    "name": "side",
+    "type": "float"
+   },
+   {
+    "column": 16,
+    "end_column": 25,
+    "end_line": 14,
+    "line": 14,
+    "name": "side",
+    "type": "float"
+   },
+   {
+    "column": 28,
+    "end_column": 37,
+    "end_line": 14,
+    "line": 14,
+    "name": "side",
+    "type": "float"
+   },
+   {
+    "column": 9,
+    "end_column": 13,
+    "end_line": 19,
+    "line": 19,
+    "name": "self",
+    "type": "Circle"
+   },
+   {
+    "column": 18,
+    "end_column": 19,
+    "end_line": 19,
+    "line": 19,
+    "name": "r",
+    "type": "float"
+   },
+   {
+    "column": 26,
+    "end_column": 32,
+    "end_line": 22,
+    "line": 22,
+    "name": "r",
+    "type": "float"
+   },
+   {
+    "column": 35,
+    "end_column": 41,
+    "end_line": 22,
+    "line": 22,
+    "name": "r",
+    "type": "float"
+   },
+   {
+    "column": 12,
+    "end_column": 15,
+    "end_line": 31,
+    "line": 31,
+    "name": "sum",
+    "type": "Overload(def (it: Iterable[bool]) -> int, def [_N] (it: Iterable[_N]) -> _N, def [_N] (it: Iterable[_N], start: _N) -> _N)"
+   },
+   {
+    "column": 17,
+    "end_column": 23,
+    "end_line": 31,
+    "line": 31,
+    "name": "area",
+    "type": "def () -> float"
+   },
+   {
+    "column": 30,
+    "end_column": 31,
+    "end_line": 31,
+    "line": 31,
+    "name": "s",
+    "type": "Shape"
+   },
+   {
+    "column": 35,
+    "end_column": 41,
+    "end_line": 31,
+    "line": 31,
+    "name": "shapes",
+    "type": "list[Shape]"
+   },
+   {
+    "column": 16,
+    "end_column": 20,
+    "end_line": 36,
+    "line": 36,
+    "name": "self",
+    "type": "Base"
+   },
+   {
+    "column": 16,
+    "end_column": 20,
+    "end_line": 41,
+    "line": 41,
+    "name": "self",
+    "type": "Bad"
+   },
+   {
+    "column": 1,
+    "end_column": 11,
+    "end_line": 44,
+    "line": 44,
+    "name": "total_area",
+    "type": "def (shapes: list[Shape]) -> float"
+   },
+   {
+    "column": 13,
+    "end_column": 19,
+    "end_line": 44,
+    "line": 44,
+    "name": "Square",
+    "type": "type[Square]"
+   },
+   {
+    "column": 24,
+    "end_column": 30,
+    "end_line": 44,
+    "line": 44,
+    "name": "Circle",
+    "type": "type[Circle]"
+   },
+   {
+    "column": 1,
+    "end_column": 11,
+    "end_line": 45,
+    "line": 45,
+    "name": "total_area",
+    "type": "def (shapes: list[Shape]) -> float"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 45,
+    "line": 45,
+    "name": "Label",
+    "type": "type[Label]"
+   }
+  ],
+  "path": "examples/protocols.py",
+  "source": "\"\"\"Structural subtyping with Protocols, and method overrides.\"\"\"\nfrom typing import Protocol\n\n\nclass Shape(Protocol):\n    def area(self) -> float: ...\n\n\nclass Square:\n    def __init__(self, side: float) -> None:\n        self.side = side\n\n    def area(self) -> float:\n        return self.side * self.side\n\n\nclass Circle:\n    def __init__(self, r: float) -> None:\n        self.r = r\n\n    def area(self) -> float:\n        return 3.14159 * self.r * self.r\n\n\nclass Label:\n    def area(self) -> str:\n        return \"n/a\"\n\n\ndef total_area(shapes: list[Shape]) -> float:\n    return sum([s.area() for s in shapes])\n\n\nclass Base:\n    def scale(self, factor: float) -> \"Base\":\n        return self\n\n\nclass Bad(Base):\n    def scale(self, factor: int) -> \"Bad\":\n        return self\n\n\ntotal_area([Square(2), Circle(1)])\ntotal_area([Label()])\n",
+  "title": "Protocols and overrides"
+ },
+ {
+  "command": "quoinstone check examples/typeddict_literals.py",
+  "diagnostics": [
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 29,
+    "end_line": 25,
+    "line": 25,
+    "message": "Revealed type is \"Literal['open', 'closed', 'merged']\"",
+    "path": "examples/typeddict_literals.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "typeddict-item",
+    "column": 19,
+    "end_column": 29,
+    "end_line": 27,
+    "line": 27,
+    "message": "Value of \"status\" has incompatible type \"Literal['reopened']\"; expected \"Literal['open', 'closed', 'merged']\"",
+    "path": "examples/typeddict_literals.py",
+    "severity": "error",
+    "suggestion": null
+   },
+   {
+    "code": "typeddict-item",
+    "column": 17,
+    "end_column": 45,
+    "end_line": 28,
+    "line": 28,
+    "message": "Missing key \"status\" for TypedDict \"Issue\"",
+    "path": "examples/typeddict_literals.py",
+    "severity": "error",
+    "suggestion": null
+   },
+   {
+    "code": "typeddict-item",
+    "column": 24,
+    "end_column": 27,
+    "end_line": 28,
+    "line": 28,
+    "message": "Incompatible types (expression has type \"str\", TypedDict item \"id\" has type \"int\")",
+    "path": "examples/typeddict_literals.py",
+    "severity": "error",
+    "suggestion": null
+   }
+  ],
+  "functions": [
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 1,
+        "text": "'TypedDict records and Literal types with exhaustive narrowing.'"
+       },
+       {
+        "kind": "stmt",
+        "line": 2,
+        "text": "from typing import Literal, TypedDict, assert_never"
+       },
+       {
+        "kind": "stmt",
+        "line": 4,
+        "text": "Status = Literal['open', 'closed', 'merged']"
+       },
+       {
+        "kind": "stmt",
+        "line": 7,
+        "text": "class Issue"
+       },
+       {
+        "kind": "stmt",
+        "line": 13,
+        "text": "def badge"
+       },
+       {
+        "kind": "stmt",
+        "line": 24,
+        "text": "issue: Issue = {'id': 7, 'title': 'Crash on start', 'status': 'open'}"
+       },
+       {
+        "kind": "stmt",
+        "line": 25,
+        "text": "reveal_type(issue['status'])"
+       },
+       {
+        "kind": "stmt",
+        "line": 26,
+        "text": "badge(issue['status'])"
+       },
+       {
+        "kind": "stmt",
+        "line": 27,
+        "text": "issue['status'] = 'reopened'"
+       },
+       {
+        "kind": "stmt",
+        "line": 28,
+        "text": "broken: Issue = {'id': '8', 'title': 'Typo'}"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       1,
+       28
+      ],
+      "state": {}
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "Issue": "type[Issue]",
+       "Literal": "Module special:Literal",
+       "Status": "Any",
+       "TypedDict": "Module special:TypedDict",
+       "assert_never": "Module special:assert_never",
+       "badge": "def (status: Literal['open', 'closed', 'merged']) -> str",
+       "broken": "Issue",
+       "issue": "Issue"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "Issue": "type[Issue]",
+       "Literal": "Module special:Literal",
+       "Status": "Any",
+       "TypedDict": "Module special:TypedDict",
+       "assert_never": "Module special:assert_never",
+       "badge": "def (status: Literal['open', 'closed', 'merged']) -> str",
+       "broken": "Issue",
+       "issue": "Issue"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Issue": "type[Issue]",
+       "Literal": "Module special:Literal",
+       "Status": "Any",
+       "TypedDict": "Module special:TypedDict",
+       "assert_never": "Module special:assert_never",
+       "badge": "def (status: Literal['open', 'closed', 'merged']) -> str",
+       "broken": "Issue",
+       "issue": "Issue"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Issue": "type[Issue]",
+       "Literal": "Module special:Literal",
+       "Status": "Any",
+       "TypedDict": "Module special:TypedDict",
+       "assert_never": "Module special:assert_never",
+       "badge": "def (status: Literal['open', 'closed', 'merged']) -> str",
+       "broken": "Issue",
+       "issue": "Issue"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 1,
+    "name": "<module>"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "test",
+        "line": 14,
+        "text": "test status == 'open'"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       14,
+       14
+      ],
+      "state": {
+       "status": "Literal['open', 'closed', 'merged']"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "status": "Literal['merged', 'closed', 'open']"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 15,
+        "text": "return 'green'"
+       }
+      ],
+      "label": "if, line 14",
+      "lines": [
+       15,
+       15
+      ],
+      "state": {
+       "status": "Literal['open']"
+      }
+     },
+     {
+      "id": 4,
+      "items": [
+       {
+        "kind": "test",
+        "line": 16,
+        "text": "test status == 'closed'"
+       }
+      ],
+      "label": "else, line 14",
+      "lines": [
+       16,
+       16
+      ],
+      "state": {
+       "status": "Literal['closed', 'merged']"
+      }
+     },
+     {
+      "id": 5,
+      "items": [],
+      "label": "join",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 7,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 17,
+        "text": "return 'red'"
+       }
+      ],
+      "label": "if, line 16",
+      "lines": [
+       17,
+       17
+      ],
+      "state": {
+       "status": "Literal['closed']"
+      }
+     },
+     {
+      "id": 8,
+      "items": [
+       {
+        "kind": "test",
+        "line": 18,
+        "text": "test status == 'merged'"
+       }
+      ],
+      "label": "else, line 16",
+      "lines": [
+       18,
+       18
+      ],
+      "state": {
+       "status": "Literal['merged']"
+      }
+     },
+     {
+      "id": 9,
+      "items": [],
+      "label": "join",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 11,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 19,
+        "text": "return 'purple'"
+       }
+      ],
+      "label": "if, line 18",
+      "lines": [
+       19,
+       19
+      ],
+      "state": {
+       "status": "Literal['merged']"
+      }
+     },
+     {
+      "id": 12,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 21,
+        "text": "assert_never(status)"
+       }
+      ],
+      "label": "else, line 18",
+      "lines": [
+       21,
+       21
+      ],
+      "state": null
+     },
+     {
+      "id": 13,
+      "items": [],
+      "label": "join",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": "status == 'open'",
+      "from": 0,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "status": "Literal['open']"
+      },
+      "to": 3
+     },
+     {
+      "cond": "status == 'open'",
+      "from": 0,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "status": "Literal['closed', 'merged']"
+      },
+      "to": 4
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "status": "Literal['open']"
+      },
+      "to": 1
+     },
+     {
+      "cond": "status == 'closed'",
+      "from": 4,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "status": "Literal['closed']"
+      },
+      "to": 7
+     },
+     {
+      "cond": "status == 'closed'",
+      "from": 4,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "status": "Literal['merged']"
+      },
+      "to": 8
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 7,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "status": "Literal['closed']"
+      },
+      "to": 1
+     },
+     {
+      "cond": "status == 'merged'",
+      "from": 8,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "status": "Literal['merged']"
+      },
+      "to": 11
+     },
+     {
+      "cond": "status == 'merged'",
+      "from": 8,
+      "kind": "false",
+      "positive": false,
+      "state": null,
+      "to": 12
+     },
+     {
+      "cond": null,
+      "from": 9,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 5
+     },
+     {
+      "cond": null,
+      "from": 11,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "status": "Literal['merged']"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 12,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 13
+     },
+     {
+      "cond": null,
+      "from": 13,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 9
+     }
+    ],
+    "entry": 0,
+    "line": 13,
+    "name": "badge"
+   }
+  ],
+  "hovers": [
+   {
+    "column": 1,
+    "end_column": 7,
+    "end_line": 4,
+    "line": 4,
+    "name": "Status",
+    "type": "Any"
+   },
+   {
+    "column": 10,
+    "end_column": 17,
+    "end_line": 4,
+    "line": 4,
+    "name": "Literal",
+    "type": "Module special:Literal"
+   },
+   {
+    "column": 8,
+    "end_column": 14,
+    "end_line": 14,
+    "line": 14,
+    "name": "status",
+    "type": "Literal['open', 'closed', 'merged']"
+   },
+   {
+    "column": 10,
+    "end_column": 16,
+    "end_line": 16,
+    "line": 16,
+    "name": "status",
+    "type": "Literal['closed', 'merged']"
+   },
+   {
+    "column": 10,
+    "end_column": 16,
+    "end_line": 18,
+    "line": 18,
+    "name": "status",
+    "type": "Literal['merged']"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 24,
+    "line": 24,
+    "name": "issue",
+    "type": "Issue"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 25,
+    "line": 25,
+    "name": "issue",
+    "type": "Issue"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 26,
+    "line": 26,
+    "name": "badge",
+    "type": "def (status: Literal['open', 'closed', 'merged']) -> str"
+   },
+   {
+    "column": 7,
+    "end_column": 12,
+    "end_line": 26,
+    "line": 26,
+    "name": "issue",
+    "type": "Issue"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 27,
+    "line": 27,
+    "name": "issue",
+    "type": "Issue"
+   },
+   {
+    "column": 1,
+    "end_column": 7,
+    "end_line": 28,
+    "line": 28,
+    "name": "broken",
+    "type": "Issue"
+   }
+  ],
+  "path": "examples/typeddict_literals.py",
+  "source": "\"\"\"TypedDict records and Literal types with exhaustive narrowing.\"\"\"\nfrom typing import Literal, TypedDict, assert_never\n\nStatus = Literal[\"open\", \"closed\", \"merged\"]\n\n\nclass Issue(TypedDict):\n    id: int\n    title: str\n    status: Status\n\n\ndef badge(status: Status) -> str:\n    if status == \"open\":\n        return \"green\"\n    elif status == \"closed\":\n        return \"red\"\n    elif status == \"merged\":\n        return \"purple\"\n    else:\n        assert_never(status)\n\n\nissue: Issue = {\"id\": 7, \"title\": \"Crash on start\", \"status\": \"open\"}\nreveal_type(issue[\"status\"])\nbadge(issue[\"status\"])\nissue[\"status\"] = \"reopened\"\nbroken: Issue = {\"id\": \"8\", \"title\": \"Typo\"}\n",
+  "title": "TypedDict and Literal"
+ },
+ {
+  "command": "quoinstone check examples/inference.py",
+  "diagnostics": [
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 15,
+    "end_line": 16,
+    "line": 16,
+    "message": "Revealed type is \"float | None\"",
+    "path": "examples/inference.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 21,
+    "end_line": 18,
+    "line": 18,
+    "message": "Revealed type is \"list[int]\"",
+    "path": "examples/inference.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 19,
+    "end_line": 21,
+    "line": 21,
+    "message": "Revealed type is \"list[tuple[str, float]]\"",
+    "path": "examples/inference.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "operator",
+    "column": 7,
+    "end_column": 12,
+    "end_line": 22,
+    "line": 22,
+    "message": "Unsupported operand types for + (\"None\" and \"int\")",
+    "path": "examples/inference.py",
+    "severity": "error",
+    "suggestion": "left operand is of type \"float | None\""
+   }
+  ],
+  "functions": [
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 1,
+        "text": "'Return types inferred from bodies, bidirectional inference into lambdas and literals.'"
+       },
+       {
+        "kind": "stmt",
+        "line": 2,
+        "text": "from typing import Callable"
+       },
+       {
+        "kind": "stmt",
+        "line": 5,
+        "text": "def mean"
+       },
+       {
+        "kind": "stmt",
+        "line": 11,
+        "text": "def apply_all"
+       },
+       {
+        "kind": "stmt",
+        "line": 15,
+        "text": "m = mean([1, 2, 3])"
+       },
+       {
+        "kind": "stmt",
+        "line": 16,
+        "text": "reveal_type(m)"
+       },
+       {
+        "kind": "stmt",
+        "line": 17,
+        "text": "results = apply_all([lambda n: n + 1, lambda n: n * 2], 10)"
+       },
+       {
+        "kind": "stmt",
+        "line": 18,
+        "text": "reveal_type(results)"
+       },
+       {
+        "kind": "stmt",
+        "line": 19,
+        "text": "weights: dict[str, float] = {'a': 1, 'b': 2.5}"
+       },
+       {
+        "kind": "stmt",
+        "line": 20,
+        "text": "pairs = [(k, v) for k, v in weights.items()]"
+       },
+       {
+        "kind": "stmt",
+        "line": 21,
+        "text": "reveal_type(pairs)"
+       },
+       {
+        "kind": "stmt",
+        "line": 22,
+        "text": "print(m + 1)"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       1,
+       22
+      ],
+      "state": {}
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "Callable": "Module special:Callable",
+       "apply_all": "def (fs: list[def (int) -> int], x: int) -> list[int]",
+       "m": "float | None",
+       "mean": "def (xs: list[float]) -> float | None",
+       "pairs": "list[tuple[str, float]]",
+       "results": "list[int]",
+       "weights": "dict[str, float]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "Callable": "Module special:Callable",
+       "apply_all": "def (fs: list[def (int) -> int], x: int) -> list[int]",
+       "m": "float | None",
+       "mean": "def (xs: list[float]) -> float | None",
+       "pairs": "list[tuple[str, float]]",
+       "results": "list[int]",
+       "weights": "dict[str, float]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Callable": "Module special:Callable",
+       "apply_all": "def (fs: list[def (int) -> int], x: int) -> list[int]",
+       "m": "float | None",
+       "mean": "def (xs: list[float]) -> float | None",
+       "pairs": "list[tuple[str, float]]",
+       "results": "list[int]",
+       "weights": "dict[str, float]"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "Callable": "Module special:Callable",
+       "apply_all": "def (fs: list[def (int) -> int], x: int) -> list[int]",
+       "m": "float | None",
+       "mean": "def (xs: list[float]) -> float | None",
+       "pairs": "list[tuple[str, float]]",
+       "results": "list[int]",
+       "weights": "dict[str, float]"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 1,
+    "name": "<module>"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "test",
+        "line": 6,
+        "text": "test xs"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       6,
+       6
+      ],
+      "state": {
+       "xs": "list[float]"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "xs": "list[float]"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     },
+     {
+      "id": 3,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 7,
+        "text": "return None"
+       }
+      ],
+      "label": "if, line 6",
+      "lines": [
+       7,
+       7
+      ],
+      "state": {
+       "xs": "list[float]"
+      }
+     },
+     {
+      "id": 4,
+      "items": [],
+      "label": "else, line 6",
+      "lines": null,
+      "state": {
+       "xs": "list[float]"
+      }
+     },
+     {
+      "id": 5,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 8,
+        "text": "return sum(xs) / len(xs)"
+       }
+      ],
+      "label": "join",
+      "lines": [
+       8,
+       8
+      ],
+      "state": {
+       "xs": "list[float]"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": "xs",
+      "from": 0,
+      "kind": "true",
+      "positive": true,
+      "state": {
+       "xs": "list[float]"
+      },
+      "to": 4
+     },
+     {
+      "cond": "xs",
+      "from": 0,
+      "kind": "false",
+      "positive": false,
+      "state": {
+       "xs": "list[float]"
+      },
+      "to": 3
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 3,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "xs": "list[float]"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 4,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "xs": "list[float]"
+      },
+      "to": 5
+     },
+     {
+      "cond": null,
+      "from": 5,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "xs": "list[float]"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 5,
+    "name": "mean"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 12,
+        "text": "return [f(x) for f in fs]"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       12,
+       12
+      ],
+      "state": {
+       "fs": "list[def (int) -> int]",
+       "x": "int"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "fs": "list[def (int) -> int]",
+       "x": "int"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "fs": "list[def (int) -> int]",
+       "x": "int"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 11,
+    "name": "apply_all"
+   }
+  ],
+  "hovers": [
+   {
+    "column": 12,
+    "end_column": 14,
+    "end_line": 6,
+    "line": 6,
+    "name": "xs",
+    "type": "list[float]"
+   },
+   {
+    "column": 12,
+    "end_column": 15,
+    "end_line": 8,
+    "line": 8,
+    "name": "sum",
+    "type": "Overload(def (it: Iterable[bool]) -> int, def [_N] (it: Iterable[_N]) -> _N, def [_N] (it: Iterable[_N], start: _N) -> _N)"
+   },
+   {
+    "column": 16,
+    "end_column": 18,
+    "end_line": 8,
+    "line": 8,
+    "name": "xs",
+    "type": "list[float]"
+   },
+   {
+    "column": 22,
+    "end_column": 25,
+    "end_line": 8,
+    "line": 8,
+    "name": "len",
+    "type": "def (obj: Sized) -> int"
+   },
+   {
+    "column": 26,
+    "end_column": 28,
+    "end_line": 8,
+    "line": 8,
+    "name": "xs",
+    "type": "list[float]"
+   },
+   {
+    "column": 13,
+    "end_column": 14,
+    "end_line": 12,
+    "line": 12,
+    "name": "f",
+    "type": "def (int) -> int"
+   },
+   {
+    "column": 15,
+    "end_column": 16,
+    "end_line": 12,
+    "line": 12,
+    "name": "x",
+    "type": "int"
+   },
+   {
+    "column": 22,
+    "end_column": 23,
+    "end_line": 12,
+    "line": 12,
+    "name": "f",
+    "type": "def (int) -> int"
+   },
+   {
+    "column": 27,
+    "end_column": 29,
+    "end_line": 12,
+    "line": 12,
+    "name": "fs",
+    "type": "list[def (int) -> int]"
+   },
+   {
+    "column": 1,
+    "end_column": 2,
+    "end_line": 15,
+    "line": 15,
+    "name": "m",
+    "type": "float | None"
+   },
+   {
+    "column": 5,
+    "end_column": 9,
+    "end_line": 15,
+    "line": 15,
+    "name": "mean",
+    "type": "def (xs: list[float]) -> float | None"
+   },
+   {
+    "column": 13,
+    "end_column": 14,
+    "end_line": 16,
+    "line": 16,
+    "name": "m",
+    "type": "float | None"
+   },
+   {
+    "column": 1,
+    "end_column": 8,
+    "end_line": 17,
+    "line": 17,
+    "name": "results",
+    "type": "list[int]"
+   },
+   {
+    "column": 11,
+    "end_column": 20,
+    "end_line": 17,
+    "line": 17,
+    "name": "apply_all",
+    "type": "def (fs: list[def (int) -> int], x: int) -> list[int]"
+   },
+   {
+    "column": 32,
+    "end_column": 33,
+    "end_line": 17,
+    "line": 17,
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "column": 49,
+    "end_column": 50,
+    "end_line": 17,
+    "line": 17,
+    "name": "n",
+    "type": "int"
+   },
+   {
+    "column": 13,
+    "end_column": 20,
+    "end_line": 18,
+    "line": 18,
+    "name": "results",
+    "type": "list[int]"
+   },
+   {
+    "column": 1,
+    "end_column": 8,
+    "end_line": 19,
+    "line": 19,
+    "name": "weights",
+    "type": "dict[str, float]"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 20,
+    "line": 20,
+    "name": "pairs",
+    "type": "list[tuple[str, float]]"
+   },
+   {
+    "column": 11,
+    "end_column": 12,
+    "end_line": 20,
+    "line": 20,
+    "name": "k",
+    "type": "str"
+   },
+   {
+    "column": 14,
+    "end_column": 15,
+    "end_line": 20,
+    "line": 20,
+    "name": "v",
+    "type": "float"
+   },
+   {
+    "column": 21,
+    "end_column": 22,
+    "end_line": 20,
+    "line": 20,
+    "name": "k",
+    "type": "str"
+   },
+   {
+    "column": 24,
+    "end_column": 25,
+    "end_line": 20,
+    "line": 20,
+    "name": "v",
+    "type": "float"
+   },
+   {
+    "column": 29,
+    "end_column": 42,
+    "end_line": 20,
+    "line": 20,
+    "name": "items",
+    "type": "def () -> ItemsView[str, float]"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 21,
+    "line": 21,
+    "name": "pairs",
+    "type": "list[tuple[str, float]]"
+   },
+   {
+    "column": 1,
+    "end_column": 6,
+    "end_line": 22,
+    "line": 22,
+    "name": "print",
+    "type": "def (*values: object, sep: str = ..., end: str = ...) -> None"
+   },
+   {
+    "column": 7,
+    "end_column": 8,
+    "end_line": 22,
+    "line": 22,
+    "name": "m",
+    "type": "float | None"
+   }
+  ],
+  "path": "examples/inference.py",
+  "source": "\"\"\"Return types inferred from bodies, bidirectional inference into lambdas and literals.\"\"\"\nfrom typing import Callable\n\n\ndef mean(xs: list[float]):\n    if not xs:\n        return None\n    return sum(xs) / len(xs)\n\n\ndef apply_all(fs: list[Callable[[int], int]], x: int) -> list[int]:\n    return [f(x) for f in fs]\n\n\nm = mean([1, 2, 3])\nreveal_type(m)\nresults = apply_all([lambda n: n + 1, lambda n: n * 2], 10)\nreveal_type(results)\nweights: dict[str, float] = {\"a\": 1, \"b\": 2.5}\npairs = [(k, v) for k, v in weights.items()]\nreveal_type(pairs)\nprint(m + 1)\n",
+  "title": "Return and lambda inference"
+ },
+ {
+  "command": "quoinstone check --hm examples/hindley_milner.py",
+  "diagnostics": [
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 21,
+    "end_line": 17,
+    "line": 17,
+    "message": "Revealed type is \"def [T1, T2, T3] (f: def (T1) -> T2, g: def (T3) -> T1) -> def (T3) -> T2\"",
+    "path": "examples/hindley_milner.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 17,
+    "end_line": 18,
+    "line": 18,
+    "message": "Revealed type is \"def [T1] (a: T1, b: T1) -> T1\"",
+    "path": "examples/hindley_milner.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 44,
+    "end_line": 19,
+    "line": 19,
+    "message": "Revealed type is \"str\"",
+    "path": "examples/hindley_milner.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "note",
+    "column": 1,
+    "end_column": 23,
+    "end_line": 20,
+    "line": 20,
+    "message": "Revealed type is \"int\"",
+    "path": "examples/hindley_milner.py",
+    "severity": "note",
+    "suggestion": null
+   },
+   {
+    "code": "type-var",
+    "column": 1,
+    "end_column": 12,
+    "end_line": 21,
+    "line": 21,
+    "message": "Value of type variable \"T1\" of \"add\" cannot be \"int | str\"",
+    "path": "examples/hindley_milner.py",
+    "severity": "error",
+    "suggestion": null
+   }
+  ],
+  "functions": [
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 1,
+        "text": "'Run with --hm: unannotated functions get polymorphic signatures from Algorithm W.'"
+       },
+       {
+        "kind": "stmt",
+        "line": 4,
+        "text": "def compose"
+       },
+       {
+        "kind": "stmt",
+        "line": 8,
+        "text": "def add"
+       },
+       {
+        "kind": "stmt",
+        "line": 12,
+        "text": "def twice"
+       },
+       {
+        "kind": "stmt",
+        "line": 16,
+        "text": "inc = lambda n: n + 1"
+       },
+       {
+        "kind": "stmt",
+        "line": 17,
+        "text": "reveal_type(compose)"
+       },
+       {
+        "kind": "stmt",
+        "line": 18,
+        "text": "reveal_type(add)"
+       },
+       {
+        "kind": "stmt",
+        "line": 19,
+        "text": "reveal_type(twice(lambda s: s + '!', 'hi'))"
+       },
+       {
+        "kind": "stmt",
+        "line": 20,
+        "text": "reveal_type(add(2, 3))"
+       },
+       {
+        "kind": "stmt",
+        "line": 21,
+        "text": "add(2, '3')"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       1,
+       21
+      ],
+      "state": {}
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "add": "def [T1] (a: T1, b: T1) -> T1",
+       "compose": "def [T1, T2, T3] (f: def (T1) -> T2, g: def (T3) -> T1) -> def (T3) -> T2",
+       "inc": "def (n: Any) -> Any",
+       "twice": "def [T1] (f: def (T1) -> T1, x: T1) -> T1"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": {
+       "add": "def [T1] (a: T1, b: T1) -> T1",
+       "compose": "def [T1, T2, T3] (f: def (T1) -> T2, g: def (T3) -> T1) -> def (T3) -> T2",
+       "inc": "def (n: Any) -> Any",
+       "twice": "def [T1] (f: def (T1) -> T1, x: T1) -> T1"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "add": "def [T1] (a: T1, b: T1) -> T1",
+       "compose": "def [T1, T2, T3] (f: def (T1) -> T2, g: def (T3) -> T1) -> def (T3) -> T2",
+       "inc": "def (n: Any) -> Any",
+       "twice": "def [T1] (f: def (T1) -> T1, x: T1) -> T1"
+      },
+      "to": 2
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": {
+       "add": "def [T1] (a: T1, b: T1) -> T1",
+       "compose": "def [T1, T2, T3] (f: def (T1) -> T2, g: def (T3) -> T1) -> def (T3) -> T2",
+       "inc": "def (n: Any) -> Any",
+       "twice": "def [T1] (f: def (T1) -> T1, x: T1) -> T1"
+      },
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 1,
+    "name": "<module>"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 5,
+        "text": "return lambda x: f(g(x))"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       5,
+       5
+      ],
+      "state": {
+       "f": "def (T1) -> T2",
+       "g": "def (T3) -> T1"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "f": "def (T1) -> T2",
+       "g": "def (T3) -> T1"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "f": "def (T1) -> T2",
+       "g": "def (T3) -> T1"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 4,
+    "name": "compose"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 9,
+        "text": "return a + b"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       9,
+       9
+      ],
+      "state": {
+       "a": "int",
+       "b": "int"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "a": "int",
+       "b": "int"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "a": "int",
+       "b": "int"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 8,
+    "name": "add"
+   },
+   {
+    "blocks": [
+     {
+      "id": 0,
+      "items": [
+       {
+        "kind": "stmt",
+        "line": 13,
+        "text": "return f(f(x))"
+       }
+      ],
+      "label": "entry",
+      "lines": [
+       13,
+       13
+      ],
+      "state": {
+       "f": "def (T1) -> T1",
+       "x": "T1"
+      }
+     },
+     {
+      "id": 1,
+      "items": [],
+      "label": "exit",
+      "lines": null,
+      "state": {
+       "f": "def (T1) -> T1",
+       "x": "T1"
+      }
+     },
+     {
+      "id": 2,
+      "items": [],
+      "label": "end",
+      "lines": null,
+      "state": null
+     }
+    ],
+    "edges": [
+     {
+      "cond": null,
+      "from": 0,
+      "kind": "return",
+      "positive": true,
+      "state": {
+       "f": "def (T1) -> T1",
+       "x": "T1"
+      },
+      "to": 1
+     },
+     {
+      "cond": null,
+      "from": 2,
+      "kind": "normal",
+      "positive": true,
+      "state": null,
+      "to": 1
+     }
+    ],
+    "entry": 0,
+    "line": 12,
+    "name": "twice"
+   }
+  ],
+  "hovers": [
+   {
+    "column": 22,
+    "end_column": 23,
+    "end_line": 5,
+    "line": 5,
+    "name": "f",
+    "type": "def (T1) -> T2"
+   },
+   {
+    "column": 24,
+    "end_column": 25,
+    "end_line": 5,
+    "line": 5,
+    "name": "g",
+    "type": "def (T3) -> T1"
+   },
+   {
+    "column": 26,
+    "end_column": 27,
+    "end_line": 5,
+    "line": 5,
+    "name": "x",
+    "type": "T3"
+   },
+   {
+    "column": 12,
+    "end_column": 13,
+    "end_line": 9,
+    "line": 9,
+    "name": "a",
+    "type": "int"
+   },
+   {
+    "column": 16,
+    "end_column": 17,
+    "end_line": 9,
+    "line": 9,
+    "name": "b",
+    "type": "int"
+   },
+   {
+    "column": 12,
+    "end_column": 13,
+    "end_line": 13,
+    "line": 13,
+    "name": "f",
+    "type": "def (T1) -> T1"
+   },
+   {
+    "column": 14,
+    "end_column": 15,
+    "end_line": 13,
+    "line": 13,
+    "name": "f",
+    "type": "def (T1) -> T1"
+   },
+   {
+    "column": 16,
+    "end_column": 17,
+    "end_line": 13,
+    "line": 13,
+    "name": "x",
+    "type": "T1"
+   },
+   {
+    "column": 1,
+    "end_column": 4,
+    "end_line": 16,
+    "line": 16,
+    "name": "inc",
+    "type": "def (n: Any) -> Any"
+   },
+   {
+    "column": 17,
+    "end_column": 18,
+    "end_line": 16,
+    "line": 16,
+    "name": "n",
+    "type": "Any"
+   },
+   {
+    "column": 13,
+    "end_column": 20,
+    "end_line": 17,
+    "line": 17,
+    "name": "compose",
+    "type": "def [T1, T2, T3] (f: def (T1) -> T2, g: def (T3) -> T1) -> def (T3) -> T2"
+   },
+   {
+    "column": 13,
+    "end_column": 16,
+    "end_line": 18,
+    "line": 18,
+    "name": "add",
+    "type": "def [T1] (a: T1, b: T1) -> T1"
+   },
+   {
+    "column": 13,
+    "end_column": 18,
+    "end_line": 19,
+    "line": 19,
+    "name": "twice",
+    "type": "def [T1] (f: def (T1) -> T1, x: T1) -> T1"
+   },
+   {
+    "column": 29,
+    "end_column": 30,
+    "end_line": 19,
+    "line": 19,
+    "name": "s",
+    "type": "str"
+   },
+   {
+    "column": 13,
+    "end_column": 16,
+    "end_line": 20,
+    "line": 20,
+    "name": "add",
+    "type": "def [T1] (a: T1, b: T1) -> T1"
+   },
+   {
+    "column": 1,
+    "end_column": 4,
+    "end_line": 21,
+    "line": 21,
+    "name": "add",
+    "type": "def [T1] (a: T1, b: T1) -> T1"
+   }
+  ],
+  "path": "examples/hindley_milner.py",
+  "source": "\"\"\"Run with --hm: unannotated functions get polymorphic signatures from Algorithm W.\"\"\"\n\n\ndef compose(f, g):\n    return lambda x: f(g(x))\n\n\ndef add(a, b):\n    return a + b\n\n\ndef twice(f, x):\n    return f(f(x))\n\n\ninc = lambda n: n + 1\nreveal_type(compose)\nreveal_type(add)\nreveal_type(twice(lambda s: s + \"!\", \"hi\"))\nreveal_type(add(2, 3))\nadd(2, \"3\")\n",
+  "title": "Hindley-Milner mode"
+ }
+]

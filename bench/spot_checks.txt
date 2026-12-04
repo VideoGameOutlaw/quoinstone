@@ -1,0 +1,1001 @@
+# Small programs written for spot checks against mypy, one per "#%% name" header.
+# bench/differential.py splits them into files and adds them to its corpus.
+#%% opt_attr
+class A:
+    def __init__(self) -> None:
+        self.n: int | None = None
+def f(a: A) -> int:
+    if a.n is not None:
+        return a.n
+    return 0
+#%% opt_return_missing
+def f(x: int) -> int:
+    if x > 0:
+        return x
+#%% none_default
+def f(x: int = None) -> int:
+    return 0
+#%% str_int_concat
+def f(n: int) -> str:
+    return "n=" + n
+#%% fstring_ok
+def f(n: int) -> str:
+    return f"n={n}"
+#%% list_append_wrong
+xs: list[int] = []
+xs.append("a")
+#%% dict_get_none
+d: dict[str, int] = {}
+v: int = d.get("a")
+#%% dict_get_default
+d: dict[str, int] = {}
+v: int = d.get("a", 0)
+#%% tuple_unpack
+t: tuple[int, str] = (1, "a")
+a, b = t
+a + b
+#%% tuple_unpack_count
+t: tuple[int, str] = (1, "a")
+a, b, c = t
+#%% isinstance_tuple
+def f(x: int | str | None) -> str:
+    if isinstance(x, (int, str)):
+        return str(x)
+    return x
+#%% narrow_elif
+def f(x: int | str | list[int]) -> int:
+    if isinstance(x, int):
+        return x
+    elif isinstance(x, str):
+        return len(x)
+    else:
+        return sum(x)
+#%% narrow_early_continue
+def f(xs: list[int | None]) -> int:
+    t = 0
+    for x in xs:
+        if x is None:
+            continue
+        t += x
+    return t
+#%% narrow_while
+def f(x: int | None) -> int:
+    while x is None:
+        x = 1
+    return x
+#%% truthy_str
+def f(s: str | None) -> str:
+    if s:
+        return s
+    return s
+#%% literal_eq
+from typing import Literal
+def f(m: Literal["r", "w"]) -> int:
+    if m == "r":
+        return 1
+    reveal_type(m)
+    return 2
+#%% literal_bad
+from typing import Literal
+def f(m: Literal["r", "w"]) -> None: ...
+f("x")
+mode = "r"
+f(mode)
+#%% final_literal_var
+from typing import Literal
+def f(m: Literal["r", "w"]) -> None: ...
+s: str = "r"
+f(s)
+#%% callable_arg
+from typing import Callable
+def apply(f: Callable[[int], int], x: int) -> int:
+    return f(x)
+apply(lambda x: x + 1, 2)
+apply(lambda x: x + "a", 2)
+#%% callable_wrong_ret
+from typing import Callable
+def apply(f: Callable[[int], int]) -> int:
+    return f(1)
+def g(x: int) -> str:
+    return ""
+apply(g)
+#%% generic_max
+from typing import TypeVar
+T = TypeVar("T", int, str)
+def big(a: T, b: T) -> T:
+    return a if a > b else b
+big(1, 2)
+big("a", "b")
+big(1, "b")
+#%% bound_tv
+from typing import TypeVar, Sized
+S = TypeVar("S", bound=Sized)
+def longest(a: S, b: S) -> S:
+    return a if len(a) >= len(b) else b
+longest([1], [2])
+longest(1, 2)
+#%% class_generic_pep695
+class Box[T]:
+    def __init__(self, item: T) -> None:
+        self.item = item
+    def get(self) -> T:
+        return self.item
+b = Box(1)
+s: str = b.get()
+#%% pep695_fn
+def first[T](xs: list[T]) -> T:
+    return xs[0]
+n: str = first([1, 2])
+#%% type_alias_695
+type IntList = list[int]
+def f(xs: IntList) -> int:
+    return xs[0]
+f(["a"])
+#%% protocol_method
+from typing import Protocol
+class Greeter(Protocol):
+    def greet(self, name: str) -> str: ...
+class En:
+    def greet(self, name: str) -> str:
+        return "hi " + name
+class Bad:
+    def greet(self, name: int) -> str:
+        return ""
+def use(g: Greeter) -> None: ...
+use(En())
+use(Bad())
+#%% protocol_generic
+from typing import Protocol, TypeVar
+T_co = TypeVar("T_co", covariant=True)
+class Source(Protocol[T_co]):
+    def get(self) -> T_co: ...
+class IntSrc:
+    def get(self) -> int:
+        return 1
+def take(s: Source[str]) -> None: ...
+take(IntSrc())
+#%% inherit_override_bad
+class A:
+    def f(self, x: int) -> int:
+        return x
+class B(A):
+    def f(self, x: str) -> int:
+        return 0
+#%% inherit_override_ret
+class A:
+    def f(self) -> object:
+        return 1
+class B(A):
+    def f(self) -> int:
+        return 1
+#%% super_call
+class A:
+    def __init__(self, x: int) -> None:
+        self.x = x
+class B(A):
+    def __init__(self) -> None:
+        super().__init__("s")
+#%% abstract_attr_missing
+class A:
+    pass
+A().foo
+#%% classmethod_ret
+class A:
+    @classmethod
+    def make(cls) -> "A":
+        return cls()
+x: int = A.make()
+#%% staticmethod_call
+class A:
+    @staticmethod
+    def add(a: int, b: int) -> int:
+        return a + b
+A.add(1, "2")
+#%% kwargs_call
+def f(a: int, *, b: str) -> None: ...
+f(1, b=2)
+f(1, c="x")
+f(1)
+#%% varargs
+def f(*args: int) -> int:
+    return sum(args)
+f(1, 2, "3")
+#%% kwargs_dict
+def f(**kw: int) -> None:
+    reveal_type(kw)
+f(a=1, b="x")
+#%% default_wrong
+def f(x: int = "a") -> None: ...
+#%% return_none_expected
+def f() -> int:
+    return
+#%% noreturn
+from typing import NoReturn
+def die() -> NoReturn:
+    raise SystemExit
+def f(x: int | None) -> int:
+    if x is None:
+        die()
+    return x
+#%% assert_narrow
+def f(x: int | None) -> int:
+    assert x is not None
+    return x
+#%% assert_never
+from typing import Literal, assert_never
+def f(x: Literal[1, 2]) -> None:
+    if x == 1:
+        pass
+    else:
+        assert_never(x)
+#%% union_method
+def f(x: int | str) -> None:
+    x.upper()
+#%% list_comp_types
+xs = [str(i) for i in range(3)]
+y: list[int] = xs
+#%% dict_comp_types
+d = {i: str(i) for i in range(3)}
+y: dict[str, str] = d
+#%% set_ops
+s = {1, 2}
+s.add("x")
+#%% nested_fn_return
+def outer() -> int:
+    def inner() -> str:
+        return "a"
+    return inner()
+#%% lambda_infer
+f = lambda x: x
+reveal_type(f(1))
+#%% ternary_type
+def f(c: bool) -> int:
+    return 1 if c else "a"
+#%% and_or_value
+def f(a: int | None) -> int:
+    return a or 0
+#%% and_value
+def f(a: str, b: int) -> int:
+    return a and b
+#%% walrus_list
+def f(xs: list[int]) -> int:
+    if (n := len(xs)) > 2:
+        return n
+    return 0
+#%% try_except_types
+def f(s: str) -> int:
+    try:
+        n = int(s)
+    except ValueError:
+        return -1
+    return n
+#%% except_tuple
+def f() -> None:
+    try:
+        pass
+    except (ValueError, TypeError) as e:
+        reveal_type(e)
+#%% with_stmt
+class Cm:
+    def __enter__(self) -> int:
+        return 1
+    def __exit__(self, *a: object) -> None: ...
+with Cm() as v:
+    v.upper()
+#%% for_over_dict
+d: dict[str, int] = {}
+for k in d:
+    k + 1
+#%% enumerate_zip
+for i, s in enumerate(["a"]):
+    i + s
+for a, b in zip([1], ["x"]):
+    a + b
+#%% range_float
+range(1.5)
+#%% int_float_div
+def f(a: int, b: int) -> int:
+    return a / b
+#%% floor_div
+def f(a: int, b: int) -> int:
+    return a // b
+#%% float_to_complex
+def f(x: float) -> complex:
+    return x
+#%% complex_to_float
+def f(x: complex) -> float:
+    return x
+#%% bool_int
+def f(b: bool) -> int:
+    return b + 1
+#%% int_to_bool
+def f(i: int) -> bool:
+    return i
+#%% bytes_str
+def f(b: bytes) -> str:
+    return b
+#%% str_bytes_concat
+"a" + b"b"
+#%% list_mul
+xs = [1] * 3
+ys: list[str] = xs
+#%% str_mul
+s = "a" * 3
+n: int = s
+#%% len_int
+len(5)
+#%% abs_round
+a: int = abs(-1)
+r: int = round(1.5)
+r2: int = round(1.5, 1)
+#%% min_max
+m: str = max(1, 2)
+#%% sorted_list
+xs = sorted([3, 1])
+s: list[str] = xs
+#%% optional_call
+from typing import Callable
+def f(cb: Callable[[], None] | None) -> None:
+    cb()
+#%% optional_index
+def f(xs: list[int] | None) -> int:
+    return xs[0]
+#%% optional_iter
+def f(xs: list[int] | None) -> None:
+    for x in xs:
+        pass
+#%% typeddict_get
+from typing import TypedDict
+class M(TypedDict):
+    a: int
+def f(m: M) -> str:
+    return m["a"]
+#%% typeddict_set
+from typing import TypedDict
+class M(TypedDict):
+    a: int
+def f(m: M) -> None:
+    m["a"] = "x"
+    m["b"] = 1
+#%% typeddict_inherit
+from typing import TypedDict
+class A(TypedDict):
+    a: int
+class B(A):
+    b: str
+x: B = {"a": 1}
+#%% typeddict_to_dict
+from typing import TypedDict
+class A(TypedDict):
+    a: int
+def f(x: A) -> dict[str, int]:
+    return x
+#%% self_chain
+from typing import Self
+class B:
+    def set(self, v: int) -> Self:
+        return self
+class C(B):
+    def extra(self) -> None: ...
+C().set(1).extra()
+#%% self_cls
+from typing import Self
+class B:
+    @classmethod
+    def make(cls) -> Self:
+        return cls()
+class C(B): ...
+c: C = C.make()
+#%% overload_basic
+from typing import overload
+@overload
+def f(x: int) -> int: ...
+@overload
+def f(x: str) -> str: ...
+def f(x: int | str) -> int | str:
+    return x
+n: int = f("a")
+f(1.5)
+#%% dataclass_basic
+from dataclasses import dataclass
+@dataclass
+class P:
+    x: int
+    y: int = 0
+P()
+P(1, 2, 3)
+P(x="a")
+#%% dataclass_attr
+from dataclasses import dataclass
+@dataclass
+class P:
+    x: int
+p = P(1)
+p.x = "s"
+#%% class_attr_type
+class A:
+    count = 0
+A.count = "x"
+#%% instance_attr_infer
+class A:
+    def __init__(self) -> None:
+        self.v = 1
+a = A()
+a.v = "x"
+#%% unknown_attr_assign
+class A:
+    pass
+a = A()
+a.zz = 1
+#%% list_of_optional
+def f(xs: list[int | None]) -> list[int]:
+    return [x for x in xs if x is not None]
+#%% list_of_optional_bad
+def f(xs: list[int | None]) -> list[int]:
+    return [x for x in xs]
+#%% generator_fn
+from typing import Iterator
+def gen() -> Iterator[int]:
+    yield 1
+    yield "a"
+#%% generator_infer
+def gen():
+    yield 1
+for g in gen():
+    g.upper()
+#%% recursion_infer
+def fact(n: int):
+    if n <= 1:
+        return 1
+    return n * fact(n - 1)
+s: str = fact(3)
+#%% unannotated_param
+def f(x):
+    return x + 1
+reveal_type(f(1))
+#%% isinstance_class_hier
+class A: ...
+class B(A):
+    def b(self) -> None: ...
+def f(a: A) -> None:
+    if isinstance(a, B):
+        a.b()
+    a.b()
+#%% callable_narrow
+from typing import Callable
+def f(x: int | Callable[[], int]) -> int:
+    if callable(x):
+        return x()
+    return x
+#%% none_compare
+def f(x: int | None) -> bool:
+    return x < 3
+#%% in_narrow
+def f(x: str | None, xs: list[str]) -> None:
+    if x in xs:
+        x.upper()
+#%% type_of_class
+class A: ...
+def make(c: type[A]) -> A:
+    return c()
+make(int)
+#%% any_escape
+from typing import Any
+def f(x: Any) -> int:
+    return x.whatever()
+#%% object_attr
+def f(x: object) -> None:
+    x.foo
+#%% cast_use
+from typing import cast
+x = cast(int, "a")
+y: str = x
+#%% assert_type_use
+from typing import assert_type
+assert_type(1 + 1, int)
+assert_type("a", int)
+#%% nested_list
+xs: list[list[int]] = [[1], ["a"]]
+#%% dict_literal_bad
+d: dict[str, int] = {"a": 1, "b": "c"}
+#%% set_literal_bad
+s: set[int] = {1, "a"}
+#%% tuple_var
+t: tuple[int, ...] = (1, 2, "a")
+#%% tuple_index
+t = (1, "a")
+x: int = t[1]
+t[5]
+#%% slice_list
+xs = [1, 2, 3]
+ys: list[str] = xs[1:]
+#%% str_methods
+s = "abc"
+n: int = s.upper()
+parts: list[int] = s.split(",")
+#%% join_bad
+",".join([1, 2])
+#%% int_parse
+n: int = int("3")
+f: float = float("3")
+s: str = str(3)
+#%% print_ret
+x: int = print("a")
+#%% global_mutation
+count = 0
+def inc() -> None:
+    global count
+    count = "x"
+#%% nonlocal_mut
+def outer() -> None:
+    n = 0
+    def inner() -> None:
+        nonlocal n
+        n = "s"
+    inner()
+#%% loop_widen
+def f() -> None:
+    x = 0
+    for i in range(3):
+        x = x + 0.5
+#%% while_else
+def f(xs: list[int]) -> int:
+    i = 0
+    while i < len(xs):
+        i += 1
+    else:
+        return "done"
+#%% bare_except
+def f() -> int:
+    try:
+        return 1
+    except:
+        return "x"
+#%% finally_return
+def f() -> int:
+    try:
+        pass
+    finally:
+        return 1
+#%% raise_non_exc
+raise 5
+#%% del_subscript
+d: dict[str, int] = {}
+del d[1]
+#%% augassign_bad
+x = 1
+x += "a"
+#%% augassign_list
+xs = [1]
+xs += ["a"]
+#%% compare_chain
+def f(a: int, b: str) -> bool:
+    return 0 < a < b
+#%% not_op
+def f(x: int | None) -> int:
+    if not x:
+        return 0
+    return x
+#%% is_not_none_and
+def f(a: str | None, b: str | None) -> str:
+    if a is not None and b is not None:
+        return a + b
+    return a
+#%% isinstance_negative_or
+def f(x: int | str) -> int:
+    if not isinstance(x, int) or x > 3:
+        return 0
+    return x
+#%% early_raise
+def f(x: int | None) -> int:
+    if x is None:
+        raise ValueError("x")
+    return x
+#%% early_return_in_loop
+def f(xs: list[str | None]) -> str:
+    for x in xs:
+        if x is not None:
+            return x
+    return None
+#%% cov_seq
+from typing import Sequence
+def f(xs: Sequence[float]) -> None: ...
+f([1, 2])
+ys: list[int] = [1]
+f(ys)
+#%% mapping_cov
+from typing import Mapping
+def f(m: Mapping[str, float]) -> None: ...
+d: dict[str, int] = {}
+f(d)
+#%% iterable_str
+from typing import Iterable
+def f(xs: Iterable[str]) -> None: ...
+f("abc")
+f([1])
+#%% tuple_cov
+def f(t: tuple[float, ...]) -> None: ...
+f((1, 2))
+#%% callable_contra
+from typing import Callable
+def run(cb: Callable[[int], None]) -> None: ...
+def h(x: object) -> None: ...
+run(h)
+#%% proto_attr_cls
+from typing import Protocol
+class P(Protocol):
+    name: str
+class A:
+    def __init__(self) -> None:
+        self.name = "a"
+def f(p: P) -> None: ...
+f(A())
+#%% proto_missing
+from typing import Protocol
+class P(Protocol):
+    def a(self) -> int: ...
+    def b(self) -> int: ...
+class X:
+    def a(self) -> int:
+        return 1
+def f(p: P) -> None: ...
+f(X())
+#%% proto_inherit
+from typing import Protocol
+class P(Protocol):
+    def a(self) -> int: ...
+class Q(P, Protocol):
+    def b(self) -> str: ...
+class X:
+    def a(self) -> int:
+        return 1
+    def b(self) -> str:
+        return ""
+def f(q: Q) -> None: ...
+f(X())
+#%% proto_recursive
+from typing import Protocol
+class Node(Protocol):
+    def next(self) -> "Node": ...
+class L:
+    def next(self) -> "L":
+        return self
+def f(n: Node) -> None: ...
+f(L())
+#%% literal_plus
+from typing import Literal
+a: Literal[1] = 1
+b: int = a + 1
+c: Literal[2] = a + 1
+#%% literal_str_concat
+from typing import Literal
+x: Literal["a"] = "a"
+y: Literal["ab"] = x + "b"
+#%% literal_widen_list
+xs = [1, 2]
+reveal_type(xs)
+#%% literal_return
+from typing import Literal
+def f() -> Literal["x"]:
+    return "x"
+def g() -> Literal["x"]:
+    return "y"
+#%% literal_bool
+from typing import Literal
+def f(b: bool) -> Literal[True]:
+    return b
+#%% overload_any_list
+from typing import overload, Any
+@overload
+def g(x: int) -> int: ...
+@overload
+def g(x: str) -> str: ...
+def g(x: Any) -> Any:
+    return x
+def h(a: list[Any]) -> None:
+    reveal_type(g(a[0]))
+#%% overload_method
+from typing import overload
+class C:
+    @overload
+    def get(self, i: int) -> int: ...
+    @overload
+    def get(self, i: str) -> str: ...
+    def get(self, i: int | str) -> int | str:
+        return i
+c = C()
+n: str = c.get(1)
+#%% overload_union_arg
+from typing import overload
+@overload
+def f(x: int) -> int: ...
+@overload
+def f(x: str) -> str: ...
+def f(x: int | str) -> int | str:
+    return x
+def g(v: int | str) -> None:
+    f(v)
+#%% dataclass_frozen
+from dataclasses import dataclass
+@dataclass(frozen=True)
+class P:
+    x: int
+p = P(1)
+p.x = 2
+#%% dataclass_eq
+from dataclasses import dataclass
+@dataclass
+class P:
+    x: int
+P(1) == P(2)
+#%% dataclass_default_factory
+from dataclasses import dataclass, field
+@dataclass
+class P:
+    xs: list[int] = field(default_factory=list)
+P()
+P([1])
+P(["a"])
+#%% dataclass_post
+from dataclasses import dataclass
+@dataclass
+class A:
+    x: int
+@dataclass
+class B(A):
+    y: str
+B(1)
+B(1, "a")
+#%% class_var
+from typing import ClassVar
+class A:
+    n: ClassVar[int] = 0
+A.n = 1
+A.n = "s"
+#%% init_wrong_args
+class A:
+    def __init__(self, x: int) -> None: ...
+A()
+A(1, 2)
+A("s")
+#%% subclass_param
+class A: ...
+class B(A): ...
+def f(b: B) -> None: ...
+f(A())
+#%% mro_diamond
+class A:
+    def f(self) -> int:
+        return 1
+class B(A): ...
+class C(A):
+    def f(self) -> int:
+        return 2
+class D(B, C): ...
+x: str = D().f()
+#%% property_ro
+class A:
+    @property
+    def v(self) -> int:
+        return 1
+A().v = 2
+#%% property_setter_type
+class A:
+    @property
+    def v(self) -> int:
+        return 1
+    @v.setter
+    def v(self, n: int) -> None: ...
+a = A()
+a.v = "s"
+s: str = a.v
+#%% generic_bound_class
+from typing import TypeVar, Generic
+class Animal:
+    def name(self) -> str:
+        return ""
+A = TypeVar("A", bound=Animal)
+class Shelter(Generic[A]):
+    def __init__(self, a: A) -> None:
+        self.a = a
+    def call(self) -> str:
+        return self.a.name()
+Shelter(1)
+#%% generic_explicit_ctor
+from typing import Generic, TypeVar
+T = TypeVar("T")
+class Box(Generic[T]):
+    def __init__(self, v: T) -> None:
+        self.v = v
+Box[int]("a")
+b = Box[str]("a")
+n: int = b.v
+#%% generic_method_tv
+from typing import Generic, TypeVar
+T = TypeVar("T")
+S = TypeVar("S")
+class Box(Generic[T]):
+    def __init__(self, v: T) -> None:
+        self.v = v
+    def map(self, f: "Callable[[T], S]") -> "Box[S]":
+        return Box(f(self.v))
+from typing import Callable
+b = Box(1).map(lambda x: str(x))
+n: int = b.v
+#%% pep695_bound
+class Animal: ...
+def pick[T: Animal](x: T) -> T:
+    return x
+pick(1)
+#%% pep695_constrained
+def add[T: (int, str)](a: T, b: T) -> T:
+    return a + b
+add(1, "a")
+#%% none_return_used
+def f() -> None:
+    pass
+x = f()
+x + 1
+#%% narrow_after_loop_assign
+def f(xs: list[str]) -> str:
+    r: str | None = None
+    for x in xs:
+        r = x
+    return r
+#%% narrow_try_except
+def f(s: str) -> int:
+    n: int | None = None
+    try:
+        n = int(s)
+    except ValueError:
+        pass
+    return n
+#%% narrow_isinstance_list
+def f(x: list[int] | int) -> int:
+    if isinstance(x, list):
+        return x[0]
+    return x
+#%% narrow_type_is
+def f(x: int | str) -> None:
+    if type(x) is int:
+        reveal_type(x)
+#%% narrow_len
+def f(x: tuple[int] | tuple[int, int]) -> None:
+    if len(x) == 2:
+        reveal_type(x)
+#%% narrow_dict_get
+def f(d: dict[str, int]) -> int:
+    v = d.get("a")
+    if v is None:
+        return 0
+    return v
+#%% narrow_reassign_none
+def f(x: int | None) -> int:
+    if x is not None:
+        x = None
+        return x
+    return 0
+#%% narrow_nested_fn
+def f(x: int | None) -> None:
+    if x is None:
+        return
+    def g() -> int:
+        return x
+#%% narrow_lambda_capture
+from typing import Callable
+def f(x: int | None) -> Callable[[], int]:
+    if x is None:
+        return lambda: 0
+    return lambda: x
+#%% narrow_loop_break
+def f(xs: list[int]) -> int:
+    found: int | None = None
+    for x in xs:
+        if x > 0:
+            found = x
+            break
+    if found is None:
+        return 0
+    return found
+#%% bool_ops_return
+def f(a: list[int]) -> bool:
+    return len(a) > 0 and a[0]
+#%% str_index
+s = "abc"
+c: int = s[0]
+#%% bytes_index
+b = b"abc"
+c: str = b[0]
+#%% dict_items
+d = {"a": 1}
+for k, v in d.items():
+    k + v
+#%% dict_keys_values
+d = {"a": 1}
+ks: list[int] = list(d.keys())
+#%% list_pop
+xs = [1]
+s: str = xs.pop()
+#%% list_extend
+xs = [1]
+xs.extend(["a"])
+#%% set_comp
+s = {x for x in "abc"}
+t: set[int] = s
+#%% gen_exp_sum
+n: str = sum(x for x in range(3))
+#%% map_filter
+xs = list(map(str, [1, 2]))
+ys: list[int] = xs
+#%% zip_types
+for a, b in zip([1], ["a"]):
+    reveal_type(b)
+#%% tuple_concat
+t = (1,) + ("a",)
+reveal_type(t)
+#%% starred_assign
+a, *rest = [1, 2, 3]
+reveal_type(rest)
+#%% chained_comparison_ok
+def f(a: int, b: int, c: int) -> bool:
+    return a < b < c
+#%% isinstance_any
+from typing import Any
+def f(x: Any) -> None:
+    if isinstance(x, int):
+        reveal_type(x)
+#%% typeddict_kwargs
+from typing import TypedDict
+class M(TypedDict):
+    a: int
+    b: str
+m = M(a=1, b="x")
+M(a=1)
+M(a="1", b="x")
+#%% typeddict_compat
+from typing import TypedDict
+class A(TypedDict):
+    x: int
+class B(TypedDict):
+    x: int
+    y: str
+def f(a: A) -> None: ...
+b: B = {"x": 1, "y": "s"}
+f(b)
+#%% typeddict_items_type
+from typing import TypedDict
+class A(TypedDict):
+    x: int
+a: A = {"x": 1}
+v: str = a["x"]
+#%% complex_arith
+c = 1 + 2j
+f: float = c * 2
+#%% int_pow
+n: int = 2 ** 3
+f: float = 2 ** -1
+#%% float_floor
+x: int = 3.5 // 1
+#%% divmod_t
+q, r = divmod(7, 2)
+s: str = q
+#%% neg_literal
+x = -1
+reveal_type(x)
+#%% none_eq
+def f(x: int | None) -> None:
+    if x == None:
+        return
+    x + 1
+#%% truthy_list
+def f(xs: list[int] | None) -> int:
+    if xs:
+        return xs[0]
+    return 0
+#%% or_default
+def f(name: str | None) -> str:
+    n = name or "x"
+    return n
+#%% walrus_in_comp
+def f(xs: list[int]) -> list[int]:
+    return [y for x in xs if (y := x * 2) > 2]

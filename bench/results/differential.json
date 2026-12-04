@@ -1,0 +1,714 @@
+{
+ "summary": {
+  "mypy": "mypy 2.4.1 (compiled: no)",
+  "files": 534,
+  "files_identical": 453,
+  "mypy_errors": 490,
+  "quoinstone_errors": 417,
+  "agree_line_and_code": 403,
+  "same_line_other_code": 6,
+  "only_quoinstone": 8,
+  "only_mypy": 80,
+  "by_kind_and_code": {
+   "only mypy: func-returns-value": 1,
+   "only mypy: no-untyped-def": 13,
+   "only mypy: return-value": 1,
+   "only mypy: var-annotated": 65,
+   "only quoinstone: assignment": 2,
+   "only quoinstone: attr-defined": 1,
+   "only quoinstone: misc": 1,
+   "only quoinstone: operator": 1,
+   "only quoinstone: return-value": 3,
+   "same line, different code: assignment": 2,
+   "same line, different code: call-overload": 2,
+   "same line, different code: operator": 1,
+   "same line, different code: return-value": 1
+  }
+ },
+ "disagreements": [
+  {
+   "file": "c_basics_statements.py",
+   "line": 31,
+   "kind": "only quoinstone",
+   "code": "misc",
+   "mypy": [],
+   "source": "return v  # E: misc"
+  },
+  {
+   "file": "c_classes_dataclass_self.py",
+   "line": 46,
+   "kind": "only quoinstone",
+   "code": "assignment",
+   "mypy": [],
+   "source": "n = None  # E: assignment"
+  },
+  {
+   "file": "c_classes_dataclass_self.py",
+   "line": 47,
+   "kind": "only mypy",
+   "code": "return-value",
+   "source": "return n"
+  },
+  {
+   "file": "c_inference_returns.py",
+   "line": 1,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def inferred(x: int):"
+  },
+  {
+   "file": "c_inference_returns.py",
+   "line": 10,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def maybe(x: int):"
+  },
+  {
+   "file": "c_inference_returns.py",
+   "line": 18,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def nothing(x: int):"
+  },
+  {
+   "file": "c_inference_returns.py",
+   "line": 25,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def recursive(n: int):"
+  },
+  {
+   "file": "c_inference_returns.py",
+   "line": 38,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def total(self):"
+  },
+  {
+   "file": "c_inference_returns.py",
+   "line": 46,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def gen(n: int):"
+  },
+  {
+   "file": "c_overloads_any_and_unions.py",
+   "line": 34,
+   "kind": "same line, different code",
+   "code": "call-overload",
+   "mypy": [
+    "arg-type"
+   ],
+   "source": "pair(v, w)  # E: call-overload"
+  },
+  {
+   "file": "c_overloads_any_and_unions.py",
+   "line": 38,
+   "kind": "same line, different code",
+   "code": "assignment",
+   "mypy": [
+    "arg-type"
+   ],
+   "source": "keys: list[int] = list({\"a\": 1}.keys())  # E: assignment"
+  },
+  {
+   "file": "e_hindley_milner.py",
+   "line": 4,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def compose(f, g):"
+  },
+  {
+   "file": "e_hindley_milner.py",
+   "line": 8,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def add(a, b):"
+  },
+  {
+   "file": "e_hindley_milner.py",
+   "line": 12,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def twice(f, x):"
+  },
+  {
+   "file": "e_inference.py",
+   "line": 22,
+   "kind": "only quoinstone",
+   "code": "operator",
+   "mypy": [],
+   "source": "print(m + 1)"
+  },
+  {
+   "file": "e_inference.py",
+   "line": 5,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def mean(xs: list[float]):"
+  },
+  {
+   "file": "s_opt_attr.py",
+   "line": 6,
+   "kind": "only quoinstone",
+   "code": "return-value",
+   "mypy": [],
+   "source": "return a.n"
+  },
+  {
+   "file": "s_list_of_optional_bad.py",
+   "line": 2,
+   "kind": "same line, different code",
+   "code": "return-value",
+   "mypy": [
+    "misc"
+   ],
+   "source": "return [x for x in xs]"
+  },
+  {
+   "file": "s_generator_infer.py",
+   "line": 4,
+   "kind": "only quoinstone",
+   "code": "attr-defined",
+   "mypy": [],
+   "source": "g.upper()"
+  },
+  {
+   "file": "s_generator_infer.py",
+   "line": 1,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def gen():"
+  },
+  {
+   "file": "s_recursion_infer.py",
+   "line": 5,
+   "kind": "only quoinstone",
+   "code": "assignment",
+   "mypy": [],
+   "source": "s: str = fact(3)"
+  },
+  {
+   "file": "s_recursion_infer.py",
+   "line": 1,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def fact(n: int):"
+  },
+  {
+   "file": "s_unannotated_param.py",
+   "line": 1,
+   "kind": "only mypy",
+   "code": "no-untyped-def",
+   "source": "def f(x):"
+  },
+  {
+   "file": "s_augassign_list.py",
+   "line": 2,
+   "kind": "same line, different code",
+   "code": "operator",
+   "mypy": [
+    "list-item"
+   ],
+   "source": "xs += [\"a\"]"
+  },
+  {
+   "file": "s_none_return_used.py",
+   "line": 3,
+   "kind": "only mypy",
+   "code": "func-returns-value",
+   "source": "x = f()"
+  },
+  {
+   "file": "s_narrow_nested_fn.py",
+   "line": 5,
+   "kind": "only quoinstone",
+   "code": "return-value",
+   "mypy": [],
+   "source": "return x"
+  },
+  {
+   "file": "s_narrow_lambda_capture.py",
+   "line": 5,
+   "kind": "only quoinstone",
+   "code": "return-value",
+   "mypy": [],
+   "source": "return lambda: x"
+  },
+  {
+   "file": "s_dict_keys_values.py",
+   "line": 2,
+   "kind": "same line, different code",
+   "code": "assignment",
+   "mypy": [
+    "arg-type"
+   ],
+   "source": "ks: list[int] = list(d.keys())"
+  },
+  {
+   "file": "g_008.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "m_008.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "g_010.py",
+   "line": 74,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs17 = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_010.py",
+   "line": 74,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs17 = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_014.py",
+   "line": 55,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs9: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_014.py",
+   "line": 55,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs9: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_015.py",
+   "line": 60,
+   "kind": "same line, different code",
+   "code": "call-overload",
+   "mypy": [
+    "arg-type"
+   ],
+   "source": "v16: int = max(p0, f3(\"oops\"))"
+  },
+  {
+   "file": "g_017.py",
+   "line": 74,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs17 = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_017.py",
+   "line": 74,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs17 = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_018.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in []][:2]"
+  },
+  {
+   "file": "m_018.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in []][:2]"
+  },
+  {
+   "file": "g_019.py",
+   "line": 83,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f13(f5([v + 1 for v in []], {\", \".join([v18, v18]): f1((1, \"t\")), \"k\": f13(None)}))"
+  },
+  {
+   "file": "m_019.py",
+   "line": 83,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f13(f5([v + 1 for v in []], {\", \".join([v18, v18]): f1((1, \"t\")), \"k\": f13(None)}))"
+  },
+  {
+   "file": "g_030.py",
+   "line": 80,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f7([v + 1 for v in []], (len(\"ab\") > 1))"
+  },
+  {
+   "file": "m_030.py",
+   "line": 80,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f7([v + 1 for v in []], (len(\"ab\") > 1))"
+  },
+  {
+   "file": "g_033.py",
+   "line": 68,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs18: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "m_033.py",
+   "line": 68,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs18: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "g_034.py",
+   "line": 95,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f15(f15(v25, f1(abs(v25), (v25 if v25 else v24), sorted([1, 2])), f9()), [v + 1 for v in []], f9())"
+  },
+  {
+   "file": "m_034.py",
+   "line": 95,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f15(f15(v25, f1(abs(v25), (v25 if v25 else v24), sorted([1, 2])), f9()), [v + 1 for v in []], f9())"
+  },
+  {
+   "file": "g_036.py",
+   "line": 97,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v27: list[int] = [v + 1 for v in []][:2]"
+  },
+  {
+   "file": "m_036.py",
+   "line": 97,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v27: list[int] = [v + 1 for v in []][:2]"
+  },
+  {
+   "file": "g_045.py",
+   "line": 39,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v5: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "m_045.py",
+   "line": 39,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v5: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "g_051.py",
+   "line": 40,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs5: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_057.py",
+   "line": 84,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs21: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_057.py",
+   "line": 84,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs21: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_058.py",
+   "line": 74,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v19 = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "m_058.py",
+   "line": 74,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v19 = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "g_068.py",
+   "line": 88,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f9((1.5 + len(f9(9.5, None, None))), first([len({\"k\": 1}), (1 + 7)]), f1([v + 1 for v in []], None, [v + 1 for v in [2 + 0, 3 + 0]]))"
+  },
+  {
+   "file": "m_068.py",
+   "line": 88,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f9((1.5 + len(f9(9.5, None, None))), first([len({\"k\": 1}), (1 + 7)]), f1([v + 1 for v in []], None, [v + 1 for v in [2 + 0, 3 + 0]]))"
+  },
+  {
+   "file": "g_074.py",
+   "line": 58,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "m_074.py",
+   "line": 58,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "g_078.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "g_078.py",
+   "line": 43,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v5: list[int] = [v + 1 for v in []][:2]"
+  },
+  {
+   "file": "m_078.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "g_079.py",
+   "line": 81,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs22: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_079.py",
+   "line": 81,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs22: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_084.py",
+   "line": 47,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs8: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_084.py",
+   "line": 47,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs8: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_090.py",
+   "line": 112,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f18([v + 1 for v in []])"
+  },
+  {
+   "file": "m_090.py",
+   "line": 112,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f18([v + 1 for v in []])"
+  },
+  {
+   "file": "g_094.py",
+   "line": 52,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs10: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_094.py",
+   "line": 52,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs10: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_095.py",
+   "line": 59,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v12: list[int] = sorted([v + 1 for v in []])"
+  },
+  {
+   "file": "m_095.py",
+   "line": 59,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v12: list[int] = sorted([v + 1 for v in []])"
+  },
+  {
+   "file": "g_110.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_110.py",
+   "line": 34,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs2: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_112.py",
+   "line": 60,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v14: list[int] = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "m_112.py",
+   "line": 60,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v14: list[int] = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "g_121.py",
+   "line": 63,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return [v + 1 for v in []]"
+  },
+  {
+   "file": "g_124.py",
+   "line": 77,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs19: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "g_124.py",
+   "line": 91,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f5(len(str(int(3.5 % 1000))), f1((f8([1, 2], \"xyz\") if (not (len(\"ab\") > 1)) else \"xyz\")), [v + 1 for v in []])"
+  },
+  {
+   "file": "m_124.py",
+   "line": 77,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs19: list[int] = [v + 1 for v in []]"
+  },
+  {
+   "file": "m_124.py",
+   "line": 91,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "f5(len(str(int(3.5 % 1000))), f1((f8([1, 2], \"xyz\") if (not (len(\"ab\") > 1)) else \"xyz\")), [v + 1 for v in []])"
+  },
+  {
+   "file": "g_126.py",
+   "line": 78,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v20: float = f5([v + 1 for v in []])"
+  },
+  {
+   "file": "m_126.py",
+   "line": 78,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v20: float = f5([v + 1 for v in []])"
+  },
+  {
+   "file": "g_127.py",
+   "line": 46,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return [v + 1 for v in []]"
+  },
+  {
+   "file": "m_127.py",
+   "line": 46,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return [v + 1 for v in []]"
+  },
+  {
+   "file": "g_130.py",
+   "line": 41,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs4: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "m_130.py",
+   "line": 41,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs4: list[int] = [v + 1 for v in sorted([])]"
+  },
+  {
+   "file": "g_131.py",
+   "line": 73,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs18: list[int] = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "m_131.py",
+   "line": 73,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "xs18: list[int] = [v + 1 for v in [][:2]]"
+  },
+  {
+   "file": "g_142.py",
+   "line": 36,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return sorted([v + 1 for v in []])"
+  },
+  {
+   "file": "m_142.py",
+   "line": 36,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "return sorted([v + 1 for v in []])"
+  },
+  {
+   "file": "g_146.py",
+   "line": 83,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v20: str | None = f14([], [v + 1 for v in []])"
+  },
+  {
+   "file": "m_146.py",
+   "line": 83,
+   "kind": "only mypy",
+   "code": "var-annotated",
+   "source": "v20: str | None = f14([], [v + 1 for v in []])"
+  }
+ ]
+}
